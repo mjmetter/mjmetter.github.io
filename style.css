@@ -1,0 +1,6 @@
+/* Placeholder styling only. The real design is a separate track (see ../README.md). */
+body { font-family: system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #222; }
+nav a { margin-right: 1rem; }
+.photo { width: 8rem; border-radius: 50%; }
+.headline { font-size: 1.2rem; color: #555; margin-top: -0.5rem; }
+.period, .meta, time { color: #777; font-size: 0.9rem; }
