@@ -5,85 +5,145 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Michael Metternich · Engineering leader for platforms, infrastructure and what they cost to run</title>
 <meta name="description" content="Engineering leader for platforms, infrastructure and what they cost to run">
+<meta name="theme-color" content="#0E1116">
 <link rel="canonical" href="https://michaelmetternich.nl/">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header><nav><a href="/">Home</a> <a href="/articles/">Writing</a></nav></header>
+<div class="wrap">
+<header class="site-header">
+  <a class="home" href="/">~/michaelmetternich</a>
+  <nav aria-label="Main"><a href="/#experience">experience</a>
+    <a href="/articles/">writing</a>
+    <a href="/#contact">contact</a>
+    <a class="cv" href="/binaries/content/assets/cv/metternich-cv.pdf">cv.pdf</a></nav>
+</header>
 <main>
 
-<section class="profile">
-  <img class="photo" src="/binaries/content/gallery/website/images.jpeg" alt="Michael Metternich">
-  <h1>Michael Metternich</h1>
-  <p class="headline">Engineering leader for platforms, infrastructure and what they cost to run</p>
-  <p class="location">Oostzaan, Netherlands</p>
-  <div class="summary"><p>I lead engineering organizations that build and run platforms. I started at Hippo as a support engineer and stayed for 11 years, through the Bloomreach acquisition. Along the way I grew a single nine-person hosting team into an organization of 45+ engineers across three product lines, with teams in the Netherlands, India, the US, and the Czech Republic and Slovakia. In 2025 I took full ownership of Bloomreach Content, application engineering included: the platform behind websites for the Dutch government, NHS Digital and the UK Met Office.</p>
+<section class="cols hero">
+  <div class="lead">
+    <p class="kicker">Platform &amp; infrastructure engineering leader · Oostzaan, Netherlands</p>
+    <h1>Michael Metternich</h1>
+    <p class="headline">Engineering leader for platforms, infrastructure and what they cost to run</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:michael@michaelmetternich.nl">Email me</a>
+      <a class="btn" href="/binaries/content/assets/cv/metternich-cv.pdf">Download CV</a>
+    </div>
+  </div>
+  <div class="aside photo-col"><img class="photo" src="/binaries/content/gallery/website/images.jpeg" alt="Michael Metternich" width="220" height="220"></div>
+</section>
+
+<section class="cols section" id="about" style="padding-top:72px">
+  <div class="aside"><h2 class="label">## about</h2></div>
+  <div class="lead prose"><p>I lead engineering organizations that build and run platforms. I started at Hippo as a support engineer and stayed for 11 years, through the Bloomreach acquisition. Along the way I grew a single nine-person hosting team into an organization of 45+ engineers across three product lines, with teams in the Netherlands, India, the US, and the Czech Republic and Slovakia. In 2025 I took full ownership of Bloomreach Content, application engineering included: the platform behind websites for the Dutch government, NHS Digital and the UK Met Office.</p>
 
 <p>I care as much about what a platform costs as about how well it runs. On Content I turned an unmeasured hosting platform with a margin under 50% into a product with a margin above 95%. On Discovery I led the work that cut cloud spend by about 40% from its peak while the customer base grew. Most recently I led the rollout of AI coding tools across 255 engineers, from a pilot to more than 160 engineers using them, and open-sourced the productivity index we used to measure it (<a href="https://github.com/mjmetter/EPI">EPI</a>).</p>
 
 <p>I&apos;m based in the Netherlands and looking for my next role leading a platform or engineering organization. The best way to reach me is by email or LinkedIn.</p></div>
-  <p class="links"><a href="mailto:michael@michaelmetternich.nl">Email</a> · <a href="https://www.linkedin.com/in/michaelmetternich">LinkedIn</a> · <a href="https://github.com/mjmetter">GitHub</a> · <a href="/binaries/content/assets/cv/metternich-cv.pdf">CV (PDF)</a></p>
 </section>
-<section class="experience">
-  <h2>Experience</h2>
-  <article class="role">
-    <h3>Senior Director of Engineering (AI Adoption) · Bloomreach</h3>
-    <p class="period">Jan 2026 – Oct 2026 · Amsterdam</p>
-    <p>Led AI coding-tool adoption across the engineering organization of about 255 engineers, reporting to the CTO, while keeping full ownership of Bloomreach Content.</p>
-    <ul><li>Built the training and adoption program that took AI coding tools from a pilot to more than 160 engineers (63%) in 15 months.</li><li>Formalized the program after a Cursor pilot and a Claude Code rollout, and retired GitHub Copilot.</li><li>Introduced a DORA-based engineering productivity index across four product groups, combined with AI-adoption and AI-spend tracking, and open-sourced it as EPI.</li><li>Kept platform, infrastructure and application engineering for Content alongside the AI mandate.</li></ul>
-  </article>
-  <article class="role">
-    <h3>Senior Director of Engineering · Bloomreach</h3>
-    <p class="period">Nov 2023 – Dec 2025 · Amsterdam</p>
-    <p>Promoted when the remit grew from Content to Discovery and, from January 2025, Engagement: platform and infrastructure for three product lines, with teams in the Netherlands, India, the US, and the Czech Republic and Slovakia. In 2025 also took on application engineering for Content, owning the whole product.</p>
-    <ul><li>Content: unified platform, infrastructure and application engineering into one organization, and turned application engineering from maintenance-only into delivery, including an AI-first rebuild of the content editor.</li><li>Content: built a backlog with Product aimed at winning business; after three years without new logos or expansions, two customers moved all their other websites to Bloomreach.</li><li>Content: introduced a fully automated DTAP pipeline with ring-based releases; most months in 2025 had zero SLA breaches across 100+ customers.</li><li>Built AI-assisted operations: standard issues detected automatically, with an AI-proposed fix for the on-call engineer to approve, and an LLM code review on every merge request.</li><li>Discovery: made the case for central platform ownership and, with CFO backing, moved the product teams onto a standard AWS platform (account separation, Terraform, full auto-scaling, distributed tracing).</li><li>Discovery: cut cloud spend by about 40% from its peak, to below its starting level, while the customer base grew; grew the platform team from 7 to 13 engineers.</li><li>Engagement: held GCP spend growth to about 17% while revenue grew more than 30%.</li><li>Led the annual ISO 27001 and SOC 2 audits, presenting to the auditors directly.</li></ul>
-  </article>
-  <article class="role">
-    <h3>Director of Engineering · Bloomreach</h3>
-    <p class="period">Apr 2019 – Oct 2023 · Amsterdam</p>
-    <p>Owned platform, infrastructure and L2 support for Bloomreach Content, the hosted CMS platform behind websites for the Dutch government, NHS Digital and the UK Met Office, reporting directly to the CTO.</p>
-    <ul><li>Built the first margin model for the hosting platform and agreed with finance that recovered margin would fund new headcount; margin went from under 50% to 95%+.</li><li>Consolidated two hosting generations: migrated about 50 customers from an on-premise VM platform to AWS, and moved from self-hosted Kubernetes to EKS with full auto-scaling.</li><li>Replaced per-stack logging with central observability.</li><li>Restructured a single team of 9 into platform, SRE/observability and L2 teams, growing it to 13.</li><li>Moved three Support engineers into engineering roles (one became an engineering manager, another a staff engineer) and grew two junior Professional Services hires into staff engineers.</li></ul>
-  </article>
-  <article class="role">
-    <h3>Engineering Manager · Bloomreach</h3>
-    <p class="period">Jan 2017 – Mar 2019 · Amsterdam</p>
-    <p>Managed a frontend-focused team of six engineers on the Hippo CMS, after the Bloomreach acquisition.</p>
-    
-  </article>
-  <article class="role">
-    <h3>Support Engineer, then Professional Services Consultant · Hippo (a Bloomreach company)</h3>
-    <p class="period">Apr 2015 – Dec 2016 · Amsterdam</p>
-    <p>Started at Hippo in support for the Hippo CMS, then moved to Professional Services, implementing it for customers.</p>
-    
-  </article>
-  <article class="role">
-    <h3>Full-Stack Engineer · Oelan</h3>
-    <p class="period">Aug 2013 – Mar 2015</p>
-    <p>Sole engineer building PrivacyPerfect, an application that tracks how organizations use personal data, for a client in the legal sector.</p>
-    
-  </article>
-  <article class="role">
-    <h3>Java Developer · Ordina</h3>
-    <p class="period">Aug 2011 – Jul 2013</p>
-    <p>Seconded to Rabobank, building insurance-coverage portlets for the Interpolis website together with the product owner.</p>
-    
-  </article>
+<section class="cols section" id="experience">
+  <div class="aside"><h2 class="label">## experience</h2></div>
+  <div class="lead timeline">
+    <article class="entry">
+      <div class="rail" aria-hidden="true"><span class="dot"></span><span class="line"></span></div>
+      <div class="body">
+        <p class="period">2026-01 → 2026-10</p>
+        <h3>Senior Director of Engineering (AI Adoption)</h3>
+        <p class="org">Bloomreach · Amsterdam</p>
+        <p class="summary">Led AI coding-tool adoption across the engineering organization of about 255 engineers, reporting to the CTO, while keeping full ownership of Bloomreach Content.</p>
+        <ul><li>Built the training and adoption program that took AI coding tools from a pilot to more than 160 engineers (63%) in 15 months.</li><li>Formalized the program after a Cursor pilot and a Claude Code rollout, and retired GitHub Copilot.</li><li>Introduced a DORA-based engineering productivity index across four product groups, combined with AI-adoption and AI-spend tracking, and open-sourced it as EPI.</li></ul>
+      </div>
+    </article>
+    <article class="entry">
+      <div class="rail" aria-hidden="true"><span class="dot"></span><span class="line"></span></div>
+      <div class="body">
+        <p class="period">2023-11 → 2025-12</p>
+        <h3>Senior Director of Engineering</h3>
+        <p class="org">Bloomreach · Amsterdam</p>
+        <p class="summary">Promoted when the remit grew from Content to Discovery and, from January 2025, Engagement: platform and infrastructure for three product lines, with teams in the Netherlands, India, the US, and the Czech Republic and Slovakia. In 2025 also took on application engineering for Content, owning the whole product.</p>
+        <ul><li>Content: unified platform, infrastructure and application engineering into one organization, and turned application engineering from maintenance-only into delivery, including an AI-first rebuild of the content editor.</li><li>Content: built a backlog with Product aimed at winning business; after three years without new logos or expansions, two customers moved all their other websites to Bloomreach.</li><li>Content: introduced a fully automated DTAP pipeline with ring-based releases; most months in 2025 had zero SLA breaches across 100+ customers.</li></ul>
+      </div>
+    </article>
+    <article class="entry">
+      <div class="rail" aria-hidden="true"><span class="dot"></span><span class="line"></span></div>
+      <div class="body">
+        <p class="period">2019-04 → 2023-10</p>
+        <h3>Director of Engineering</h3>
+        <p class="org">Bloomreach · Amsterdam</p>
+        <p class="summary">Owned platform, infrastructure and L2 support for Bloomreach Content, the hosted CMS platform behind websites for the Dutch government, NHS Digital and the UK Met Office, reporting directly to the CTO.</p>
+        <ul><li>Built the first margin model for the hosting platform and agreed with finance that recovered margin would fund new headcount; margin went from under 50% to 95%+.</li><li>Consolidated two hosting generations: migrated about 50 customers from an on-premise VM platform to AWS, and moved from self-hosted Kubernetes to EKS with full auto-scaling.</li><li>Replaced per-stack logging with central observability.</li></ul>
+      </div>
+    </article>
+    <article class="entry">
+      <div class="rail" aria-hidden="true"><span class="dot"></span><span class="line"></span></div>
+      <div class="body">
+        <p class="period">2017-01 → 2019-03</p>
+        <h3>Engineering Manager</h3>
+        <p class="org">Bloomreach · Amsterdam</p>
+        <p class="summary">Managed a frontend-focused team of six engineers on the Hippo CMS, after the Bloomreach acquisition.</p>
+        
+      </div>
+    </article>
+    <article class="entry">
+      <div class="rail" aria-hidden="true"><span class="dot"></span><span class="line"></span></div>
+      <div class="body">
+        <p class="period">2015-04 → 2016-12</p>
+        <h3>Support Engineer, then Professional Services Consultant</h3>
+        <p class="org">Hippo (a Bloomreach company) · Amsterdam</p>
+        <p class="summary">Started at Hippo in support for the Hippo CMS, then moved to Professional Services, implementing it for customers.</p>
+        
+      </div>
+    </article>
+    <article class="entry">
+      <div class="rail" aria-hidden="true"><span class="dot"></span><span class="line"></span></div>
+      <div class="body">
+        <p class="period">2013-08 → 2015-03</p>
+        <h3>Full-Stack Engineer</h3>
+        <p class="org">Oelan</p>
+        <p class="summary">Sole engineer building PrivacyPerfect, an application that tracks how organizations use personal data, for a client in the legal sector.</p>
+        
+      </div>
+    </article>
+    <article class="entry">
+      <div class="rail" aria-hidden="true"><span class="dot"></span><span class="line"></span></div>
+      <div class="body">
+        <p class="period">2011-08 → 2013-07</p>
+        <h3>Java Developer</h3>
+        <p class="org">Ordina</p>
+        <p class="summary">Seconded to Rabobank, building insurance-coverage portlets for the Interpolis website together with the product owner.</p>
+        
+      </div>
+    </article>
+  </div>
 </section>
-<section class="education">
-  <h2>Education</h2>
-  <article class="school">
-    <h3>PhD researcher, computer vision · University of Amsterdam</h3>
-    <p class="period">2007 – 2011 · Amsterdam</p>
-    <p>Research on crime reconstruction from real-life surveillance video.</p>
-    <ul><li>Three peer-reviewed papers on real-time person tracking and pattern recognition in surveillance video (2010-2013).</li></ul>
-  </article>
-  <article class="school">
-    <h3>B.Sc. and M.Sc. in Artificial Intelligence · University of Amsterdam</h3>
-    <p class="period">2000 – 2006 · Amsterdam</p>
-    <p>Research master on autonomous systems, including a 10-month traineeship at Logica.</p>
-    
-  </article>
+<section class="cols section" id="education">
+  <div class="aside"><h2 class="label">## education</h2></div>
+  <div class="lead cards">
+    <article class="card">
+      <p class="period">2007 → 2011</p>
+      <h3>PhD researcher, computer vision</h3>
+      <p class="org">University of Amsterdam · Amsterdam</p>
+      <p class="summary">Research on crime reconstruction from real-life surveillance video.</p>
+      <p class="summary">Three peer-reviewed papers on real-time person tracking and pattern recognition in surveillance video (2010-2013).</p>
+    </article>
+    <article class="card">
+      <p class="period">2000 → 2006</p>
+      <h3>B.Sc. and M.Sc. in Artificial Intelligence</h3>
+      <p class="org">University of Amsterdam · Amsterdam</p>
+      <p class="summary">Research master on autonomous systems, including a 10-month traineeship at Logica.</p>
+      
+    </article>
+  </div>
 </section>
 </main>
+<footer class="site-footer" id="contact">
+  <a class="email" href="mailto:michael@michaelmetternich.nl">michael@michaelmetternich.nl</a>
+  <a href="https://www.linkedin.com/in/michaelmetternich">linkedin</a>
+  <a href="https://github.com/mjmetter">github</a>
+  <a href="/binaries/content/assets/cv/metternich-cv.pdf">cv.pdf</a>
+  <span class="credit">built with Bloomreach Experience Manager (community edition)</span>
+</footer>
+</div>
 </body>
 </html>
