@@ -132,3 +132,20 @@ img { max-width: 100%; }
   .photo { width: 120px; height: 120px; }
   .article h1 { font-size: 34px; }
 }
+
+/* home: doors to the experience and writing pages */
+.door { display: block; color: var(--text); transition: border-color .15s; }
+.door:hover { text-decoration: none; color: var(--text); border-color: var(--accent); }
+.door h3 { font-size: 20px; }
+.door .go { font-family: var(--mono); font-size: 13px; color: var(--accent); margin: 16px 0 0; }
+
+/* publications (experience page) */
+.papers .period { margin: 0 0 4px; }
+.papers span.title { display: block; font-size: 20px; font-weight: 600; color: var(--text); margin-top: 4px; }
+.papers .org { margin: 4px 0 0; }
+.papers .links { font-family: var(--mono); font-size: 13px; margin-top: 10px; display: flex; gap: 16px; }
+
+/* footer: LinkedIn / GitHub marks */
+.site-footer { align-items: center; }
+.site-footer a.icon { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: -6px; color: var(--text-2); }
+.site-footer a.icon:hover { color: var(--accent); }
