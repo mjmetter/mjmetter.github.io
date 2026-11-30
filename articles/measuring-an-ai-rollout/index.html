@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measuring an AI rollout without counting lines of code · Michael Metternich</title>
+<meta name="description" content="When 255 engineers got AI coding tools, the first question was whether it was working. The easy answers (more commits, more lines, more merge requests) are exactly the ones AI inflates for free. This is the index I built to answer it with outcomes instead, what I learned building it, and how to start using it on your own teams.">
+<meta name="theme-color" content="#0E1116">
+<link rel="canonical" href="https://michaelmetternich.com/articles/measuring-an-ai-rollout/">
+
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site-header">
+  <a class="home" href="/">Michael Metternich</a>
+  <nav aria-label="Main"><a href="/experience/">experience</a>
+    <a href="/articles/">writing</a>
+    <a href="/#contact">contact</a>
+    <a class="cv" href="/binaries/content/assets/cv/metternich-resume.pdf">cv.pdf</a>
+    <a class="lang" href="https://michaelmetternich.nl/" hreflang="nl" lang="nl">nederlands</a></nav>
+</header>
+<main>
+
+<article class="article">
+  <p class="period"><time datetime="2026-11-29">30 November 2026</time></p>
+  <h1>Measuring an AI rollout without counting lines of code</h1>
+  <p class="introduction">When 255 engineers got AI coding tools, the first question was whether it was working. The easy answers (more commits, more lines, more merge requests) are exactly the ones AI inflates for free. This is the index I built to answer it with outcomes instead, what I learned building it, and how to start using it on your own teams.</p>
+  
+  <div class="prose"><h2>The question</h2>
+
+<p>I led the rollout of AI coding tools across Bloomreach&apos;s engineering organization: about 255 engineers in four product groups, from a pilot to more than 160 engineers actively using the tools. Licences and API usage cost real money, and the question from leadership was fair: is this making us better?</p>
+
+<p>The tempting way to answer is to count things. Commits per engineer, lines changed, merge requests merged. Those numbers are easy to collect, they go up and to the right, and since AI tools arrived they say almost nothing. An assistant that writes a hundred lines where twenty would do makes every volume metric look great. So does a habit of small commits, or a refactor. Volume is capacity, not productivity.</p>
+
+<p>What I wanted to know was whether teams shipped more often, whether what they shipped broke less, and whether they recovered faster when it did. Those are the DORA metrics, and there was no consistent way to see them across four product groups with different pipelines, issue trackers and incident tools. So I built one: the Engineering Productivity Index, EPI.</p>
+
+<h2>What it measures</h2>
+
+<p>EPI reports each metric on its own, with a band (Concerning, Acceptable, Happy, Elite) and a 13-month trend, so you always see the same month last year.</p>
+
+<ul><li><strong>Delivery (DORA):</strong> deployment frequency, lead time from commit to production, change failure rate, and time to restore after a serious incident.</li><li><strong>Quality:</strong> rework rate (bug fixes as a share of feature and fix commits) and defects reported after a release.</li><li><strong>Team health:</strong> bus factor (how many people cover 80% of the commits) and knowledge distribution (how much of the code more than one person touches).</li><li><strong>AI, as its own lens:</strong> adoption (AI co-authored commits and merge requests, editor analytics), readiness (are repositories set up so AI tools can work well in them: tests, ticket references, a README or CLAUDE.md, CI) and spend per month.</li><li><strong>Volume, as context only:</strong> merge requests, commits and lines per engineer are shown, but never banded or scored. They explain movements after a reorg or a tooling change; they are not a target.</li></ul>
+
+<p>The DORA metrics come from real events where possible: deployments from GitLab&apos;s deployments API or from a one-line call in any CI pipeline, incidents from GitLab or an incident export. What can&apos;t be measured yet can be entered by hand, and the dashboard marks it as manual.</p>
+
+<h2>How it works</h2>
+
+<p>EPI is a small Python package with no server and no database. Collectors run monthly (a scheduled CI job is enough) and write plain JSON and YAML files per product into a git repository. A scoring step turns those into per-metric bands, and a report generator renders a static HTML dashboard: an overview of all products, a page per product and a page per repository. Every page has a chat panel that gets that page&apos;s numbers as context, so a manager can ask &quot;why did lead time go up last month?&quot; without exporting anything.</p>
+
+<p>Keeping the data as files in git was deliberate. Every number has a history, a reviewer can see exactly what changed, and nothing depends on a vendor&apos;s dashboard staying around.</p>
+
+<h2>What I learned</h2>
+
+<p><strong>One number is one number too many.</strong> The first version had a composite score: 0 to 100 per product, built from weighted components, designed for a board-facing report. Teams experienced it as a grade, and a grade invites argument about the weights instead of conversation about the work. I removed it. Each metric now stands on its own, because one number hides exactly the trade-offs between speed, quality and sustainability that you want a team to talk about.</p>
+
+<p><strong>Don&apos;t put a band on a count.</strong> Merge requests per engineer and features shipped still had bands, so a team could be &quot;Elite&quot; at volume. Once AI tools made output cheap, that turned a count into a target. Volume is now reported without bands, as context next to the outcomes. The pull toward counting output is strong, especially when spend on AI tools has to be justified. I think it is the wrong instrument, and the &quot;Recommended use&quot; section in the repository is that view written down.</p>
+
+<p><strong>Measure teams, not people.</strong> Per-person commit counts are off by default. &quot;Per engineer&quot; charts are team totals divided by headcount, a rate, not a personal score. The moment a dashboard can rank individuals, it will be used to, and the team stops trusting it.</p>
+
+<p><strong>Introduce it with the managers, as their tool.</strong> Metrics work when a team owns them to find its own bottlenecks, and fail when they arrive as an evaluation. If a metric becomes a target, it gets gamed, and AI makes gaming volume metrics effortless.</p>
+
+<h2>Built with Claude Code</h2>
+
+<p>I don&apos;t write production code in my day job anymore, but I built EPI myself, with Claude Code as a pair programmer: the collectors, the scoring, the dashboard and the tests. It was also a useful way to feel what the engineers in the rollout were going through, including where the tools help and where they confidently produce something plausible and wrong.</p>
+
+<h2>Get started</h2>
+
+<p>EPI is open source under the MIT licence: <a href="https://github.com/mjmetter/EPI">github.com/mjmetter/EPI</a>. It was extracted from internal work at Bloomreach and published with permission.</p>
+
+<p>You can see the dashboard on synthetic example data in five minutes, without connecting anything:</p>
+
+<pre><code>git clone https://github.com/mjmetter/EPI.git &amp;&amp; cd EPI
+make setup &amp;&amp; source .venv/bin/activate
+generate-productivity-report --base-dir examples --output-dir reports
+open reports/productivity.html</code></pre>
+
+<p>Then point it at one team. Copy <code>repos.yaml.example</code> to <code>repos.yaml</code>, list that team&apos;s repositories, set a GitLab token (Jira or Linear optional), and run the collectors for the last few months. Add <code>record-dora-event</code> to the team&apos;s deploy job so deployment frequency, lead time and change failure rate come from real events from then on.</p>
+
+<p>How I would roll it out again:</p>
+
+<ol><li><strong>Start with the four DORA metrics and nothing else.</strong> Add quality, health and AI metrics when the team asks for them.</li><li><strong>Review it monthly with the team, not about the team.</strong> The trend starts the conversation; the band is not a verdict.</li><li><strong>Involve your works council or employee representation before you start.</strong> Engineering metrics are about people&apos;s work; agree up front on what is measured, and what isn&apos;t.</li></ol>
+
+<p>If you&apos;re rolling out AI tools and someone asks whether it&apos;s working, you&apos;ll want an answer that isn&apos;t a line count. Run the example tonight, try it on one team next month, and open an issue or a pull request if something doesn&apos;t fit how you work. I&apos;d like to hear how it goes.</p></div>
+  <p class="muted mono" style="margin-top:48px"><a href="/articles/">← all writing</a></p>
+</article>
+</main>
+<footer class="site-footer" id="contact">
+  <a class="email" href="mailto:michael@michaelmetternich.nl">michael@michaelmetternich.nl</a>
+  <a class="icon" href="https://www.linkedin.com/in/michaelmetternich" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+  <a class="icon" href="https://github.com/mjmetter" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  <a href="/binaries/content/assets/cv/metternich-resume.pdf">cv.pdf</a>
+  <span class="credit">built with Bloomreach Experience Manager (community edition)</span>
+</footer>
+</div>
+</body>
+</html>
