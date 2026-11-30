@@ -35,7 +35,7 @@ img { max-width: 100%; }
 /* header */
 .site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 14px; }
 .site-header .home { color: var(--text); }
-.site-header nav { display: flex; flex-wrap: wrap; gap: 24px; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 24px; margin-left: auto; } /* right-aligned, also on home (no name link there) */
 .site-header nav a { color: var(--muted); }
 .site-header nav a:hover { color: var(--text); }
 .site-header nav a.cv { color: var(--accent); }
