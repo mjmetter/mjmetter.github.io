@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A static site from an enterprise CMS, built with an AI pair · Michael Metternich</title>
+<meta name="description" content="This site runs on Bloomreach Experience Manager, a Java CMS built for large organizations, and costs nothing to host. Here is how that works, and what it was like to build it with Claude Code doing most of the typing while I made the decisions.">
+<meta name="theme-color" content="#0E1116">
+<link rel="canonical" href="https://michaelmetternich.com/articles/static-site-from-an-enterprise-cms/">
+
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site-header">
+  <a class="home" href="/">Michael Metternich</a>
+  <nav aria-label="Main"><a href="/experience/">experience</a>
+    <a href="/articles/">writing</a>
+    <a href="/#contact">contact</a>
+    <a class="cv" href="/binaries/content/assets/cv/metternich-resume.pdf">cv.pdf</a>
+    <a class="lang" href="https://michaelmetternich.nl/" hreflang="nl" lang="nl">nederlands</a></nav>
+</header>
+<main>
+
+<article class="article">
+  <p class="period"><time datetime="2026-11-29">30 November 2026</time></p>
+  <h1>A static site from an enterprise CMS, built with an AI pair</h1>
+  <p class="introduction">This site runs on Bloomreach Experience Manager, a Java CMS built for large organizations, and costs nothing to host. Here is how that works, and what it was like to build it with Claude Code doing most of the typing while I made the decisions.</p>
+  
+  <div class="prose"><h2>Why an enterprise CMS for a two-page site</h2>
+
+<p>For a personal site, Bloomreach Experience Manager is the wrong tool on paper. It is a Java application with Tomcat, a JCR content repository and a database, and it wants a few gigabytes of memory. A static site generator would do the same job with a fraction of the moving parts.</p>
+
+<p>I chose it anyway, for one reason: I worked at Bloomreach for years and want to keep my hands on the product. The open-source community edition (16.1, Apache 2.0) is the real thing: content modelling, translations, the Page Model API, the channel configuration. So the question became how to use it without running a Java server on the internet.</p>
+
+<h2>The architecture: the CMS stays home</h2>
+
+<p>The CMS runs on my laptop, and only when I edit. The public site is plain HTML.</p>
+
+<ol>
+ <li><strong>Edit</strong> in the CMS at localhost: profile, experience, education, publications, articles.</li>
+ <li><strong>Build:</strong> a Node script asks the CMS for each page through the Page Model API, using Bloomreach&apos;s open-source SPA SDK, and writes static HTML, a sitemap and the referenced images and PDFs.</li>
+ <li><strong>Publish:</strong> a deploy script pushes the result to a public GitHub repository, and GitHub Pages serves it over HTTPS on the custom domain.</li>
+</ol>
+
+<p>Nothing on the public side can be attacked through the CMS, because the CMS isn&apos;t there. Hosting costs nothing beyond the domains. The trade-off is that there is no CI: the build needs the running CMS, so I build and deploy from my laptop.</p>
+
+<p>The frontend has no framework and ships no JavaScript. Each page is a few kilobytes of HTML and one stylesheet, with self-hosted IBM Plex fonts, so the site makes no requests to third parties.</p>
+
+<h2>Two languages, one CMS</h2>
+
+<p>The site exists in English on michaelmetternich.com and in Dutch on michaelmetternich.nl, from the same CMS. This is where an enterprise CMS earns its keep:</p>
+
+<ul>
+ <li><strong>Content:</strong> a second content root with locale nl. Each Dutch document is linked to its English original as a translation, so the CMS knows which documents belong together.</li>
+ <li><strong>Delivery:</strong> a second channel, mounted at its own path with its own locale, inheriting the English channel&apos;s page configuration. One gotcha: that inheritance isn&apos;t transitive, so the Dutch channel has to name every configuration it builds on.</li>
+ <li><strong>Build:</strong> the same script runs twice with a language switch. It sets the UI texts, adds hreflang links between the pages that exist in both languages, and writes each language to its own repository, because GitHub Pages allows one custom domain per repository.</li>
+</ul>
+
+<p>Not everything is translated, on purpose. Technical writing translated into Dutch reads awkwardly, so articles exist only in English. The Dutch writing page lists them, labelled as English, and links to the .com.</p>
+
+<p>Content lives in git as well. The CMS exports every edit to YAML, and the content model itself is generated from a small Python script. That makes git both the backup and the review tool.</p>
+
+<h2>Working with Claude Code</h2>
+
+<p>I don&apos;t write production code in my day job anymore. Claude Code wrote nearly all of it: the content model generator, the channel configuration, the build and deploy scripts, the templates and the stylesheet. It also helped with the parts that aren&apos;t code, such as the DNS records for the domains and mail, and the drafts of these articles.</p>
+
+<p>What I did:</p>
+
+<ul>
+ <li><strong>Decided.</strong> The architecture, the hosting, what gets translated and what doesn&apos;t, and the design direction (picked from three options Claude mocked up). I also approved every word of public text.</li>
+ <li><strong>Ran the outside world.</strong> I started and stopped the CMS, entered content, changed DNS at the registrar and clicked through GitHub&apos;s settings. Claude checked the results, for example whether a DNS record had propagated or a certificate was live.</li>
+ <li><strong>Reviewed.</strong> I read the diffs and the drafts and pushed back when something was wrong or didn&apos;t sound like me.</li>
+</ul>
+
+<p>What made it work:</p>
+
+<p><strong>Write everything down, in the repository.</strong> Each session starts cold. A short instructions file at the root, a README per track and the decisions with the reasoning behind them meant the next session picked up where the last one stopped, instead of re-deciding things. The documentation stayed current because updating it was part of every step, not a chore afterwards.</p>
+
+<p><strong>Keep a human gate on anything public.</strong> Building is cheap and reversible; publishing isn&apos;t. Deploys run only when I say so, and the tooling enforced that even when I hadn&apos;t spelled it out yet: an automatic safety check stopped the first deploy of the Dutch site until I confirmed it.</p>
+
+<p><strong>Expect plausible mistakes, and make them cheap to find.</strong> The AI got things wrong in the way a confident new colleague does. It assumed configuration inheritance was transitive. It referenced an uploaded file with the wrong capitalization, which macOS ignores and the packaged build doesn&apos;t. In an article draft, it added claims I had never made. None of these were hard to fix, because each change was small, tested against the running CMS and reviewed before it went out. For text, the rule is simple: if I can&apos;t back a sentence up, it goes.</p>
+
+<p><strong>Give it the domain, not just the task.</strong> The best results came when I explained why, not only what: who reads the site, what a recruiter scans for, why the Dutch site shouldn&apos;t be a word-for-word translation. With that context, the suggestions got better and the pushback got useful. It argued against splitting each article into an &quot;AI version&quot; and a regular one, and it was right.</p>
+
+<h2>Try it yourself</h2>
+
+<p>The pattern works for any headless CMS with a delivery API, not just this one: keep the CMS private, build static pages from its API, publish them to a free host. If you want to try it with Bloomreach Experience Manager, start from the community edition archetype, turn on the Page Model API, and write the smallest build script that turns one page into HTML. Then add a page at a time.</p>
+
+<p>And if you haven&apos;t built something with an AI coding tool yet because you don&apos;t code daily anymore, a personal site is a good first project: small, low risk, and you are the only stakeholder. Write down your decisions, keep the publish button for yourself, and read everything before it goes out.</p></div>
+  <p class="muted mono" style="margin-top:48px"><a href="/articles/">← all writing</a></p>
+</article>
+</main>
+<footer class="site-footer" id="contact">
+  <a class="email" href="mailto:michael@michaelmetternich.nl">michael@michaelmetternich.nl</a>
+  <a class="icon" href="https://www.linkedin.com/in/michaelmetternich" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+  <a class="icon" href="https://github.com/mjmetter" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  <a href="/binaries/content/assets/cv/metternich-resume.pdf">cv.pdf</a>
+  <span class="credit">built with Bloomreach Experience Manager (community edition)</span>
+</footer>
+</div>
+</body>
+</html>
