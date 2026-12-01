@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual editing for a site that has no server · Michael Metternich</title>
+<meta name="description" content="This site is plain HTML on GitHub Pages, built from a CMS that only runs on my laptop. I still wanted to use visual editing, a feature I helped build: click on something on the page and edit it right there. Here is how that works, the one piece the open-source edition was missing, and how an AI pair helped find it.">
+<meta name="theme-color" content="#0E1116">
+<link rel="canonical" href="https://michaelmetternich.com/articles/visual-editing-without-a-server/">
+
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site-header">
+  <a class="home" href="/">Michael Metternich</a>
+  <nav aria-label="Main"><a href="/experience/">experience</a>
+    <a href="/articles/">writing</a>
+    <a href="/#contact">contact</a>
+    <a class="cv" href="/binaries/content/assets/cv/metternich-resume.pdf">cv.pdf</a>
+    <a class="lang" href="https://michaelmetternich.nl/" hreflang="nl" lang="nl">nederlands</a></nav>
+</header>
+<main>
+
+<article class="article">
+  <p class="period"><time datetime="2026-12-01">1 December 2026</time></p>
+  <h1>Visual editing for a site that has no server</h1>
+  <p class="introduction">This site is plain HTML on GitHub Pages, built from a CMS that only runs on my laptop. I still wanted to use visual editing, a feature I helped build: click on something on the page and edit it right there. Here is how that works, the one piece the open-source edition was missing, and how an AI pair helped find it.</p>
+  
+  <div class="prose"><h2>Why bother</h2>
+
+<p>The <a href="/articles/static-site-from-an-enterprise-cms/">previous article</a> describes the setup: Bloomreach Experience Manager runs on my laptop, a build script reads every page through its Page Model API and writes static HTML, and GitHub Pages serves the result. Editing meant opening a document in a form, saving, rebuilding and looking at the result.</p>
+
+<p>That works, but it skips the part of the product I have a personal stake in. The Experience manager shows the real page and puts an edit button on every piece of content, so you edit what you see instead of hunting for the right document in a tree. The foundation for visual editing was already there when I started in engineering at Bloomreach. Once it worked for one document type, I pushed to make it work for all document types, and helped build it. Running my own site on that CMS without using it felt wrong.</p>
+
+<h2>The shape of the solution</h2>
+
+<p>Visual editing needs a frontend the CMS can load in its editor, live, with unpublished changes. A folder of static files can&apos;t do that. So there is now a second way to render the same pages:</p>
+
+<ul><li><strong>The static build</strong> stays exactly as it was. Its output is byte-for-byte unchanged, and it is still what goes public.</li><li><strong>A small preview server</strong> runs on localhost next to the CMS, only while I edit. For each request it loads the page model in preview mode, using the token the CMS passes along, and renders it with the same template functions as the static build. In preview, the HTML also carries the markers the editor turns into edit buttons.</li><li><strong>Bloomreach&apos;s open-source SPA SDK</strong> runs in the browser on preview pages only. It does the handshake with the editor and tells it when the page is ready to be decorated.</li></ul>
+
+<p>The channel configuration points the editor at the preview server. Both languages work this way, each with its own preview server, because the Dutch site is its own channel.</p>
+
+<h2>Three things that stood in the way</h2>
+
+<p><strong>The editor reads a copy of the configuration.</strong> I added the preview server&apos;s URL to the channel, and the editor showed a blank page. The Experience manager works on a preview copy of each channel&apos;s configuration, so changes can be reviewed before they go live, and the setting had to be on that copy too. Obvious in hindsight, and a good reminder that the editor&apos;s view of a channel is not the live one.</p>
+
+<p><strong>The last link in the chain was missing.</strong> With the right URL the page loaded in the editor, the SDK connected, and the editor loaded its overlay script into the page. But there were no edit buttons. The CMS knows exactly what is editable on a page: it writes that information for every component as it renders. The Page Model API has an extension point to pass such information on. In the open-source edition, nothing connects the two, so the information never reaches the frontend, and the editor has nothing to draw.</p>
+
+<p>The fix is small: a decorator of about sixty lines of Java that plugs into that extension point. In preview, and only in preview, it copies the CMS&apos;s information for the page and its components into the Page Model API&apos;s output, and adds an edit marker with the document&apos;s ID to every document. The live API is unchanged. After a rebuild of the CMS the buttons appeared, on the profile, every role, every paper and every article, in both languages.</p>
+
+<p><strong>The buttons are easy to miss.</strong> A small grey icon in the corner of each block. It may have worked one step earlier than I noticed. If you build this, look carefully before you start debugging.</p>
+
+<h2>Working with Claude Code</h2>
+
+<p>As with the rest of this site, Claude Code wrote the code. This part was more investigation than construction, and that changed how we worked.</p>
+
+<p><strong>It went to the source.</strong> Documentation for this setup in this version is thin, so Claude read the product itself: the bytecode of the Java libraries that ship with the CMS, and the minified JavaScript of the editor. That is how it found which setting the CMS reads, that the editor parses the markers from the page itself, and that the extension point existed with nothing attached to it. Doing that by hand would have taken me evenings; here it took a few minutes per question.</p>
+
+<p><strong>It was also confidently wrong, more than once.</strong> It told me early on that the open-source edition supports this out of the box. It wrote a configuration change for a repository path that doesn&apos;t exist in this version, which silently did nothing. It asked me to switch on an overlay that was already on. Each mistake was cheap, because each step was small and checked against the running CMS before the next one. But I would not have wanted to discover them after a long autonomous run.</p>
+
+<p><strong>I was the eyes and hands in the browser.</strong> Claude could read every file and log on my laptop, but not see the editor. So the loop was: I reloaded the channel and sent a screenshot or the output of a line it gave me to paste into the browser console, and it read the result and narrowed things down. Asking for exactly the right evidence each round was what made that loop fast.</p>
+
+<h2>What I took from it</h2>
+
+<ul><li><strong>A static site doesn&apos;t have to mean giving up visual editing.</strong> The editor doesn&apos;t care how a page was rendered, only that it carries the right markers and talks to it through the SDK.</li><li><strong>Keep the public output boring.</strong> All the moving parts live in a preview path that only runs on my laptop. The public site is still static HTML, and nothing I added can break it.</li><li><strong>An open-source edition can be closer than it looks.</strong> Here the gap was one class. Read the source before you conclude something can&apos;t be done.</li></ul>
+
+<h2>Try it yourself</h2>
+
+<p>If you run the community edition headless, the recipe is short: a preview URL on the channel (on its preview configuration too), a frontend that renders from the preview page model with the SDK running in the browser, and a metadata decorator that passes the CMS&apos;s editing information through the Page Model API. The decorator is open source under the MIT licence: <a href="https://github.com/mjmetter/brxm-spa-visual-editing">github.com/mjmetter/brxm-spa-visual-editing</a>. Copy two files into your site module, rebuild, and the editor has what it needs.</p></div>
+  <p class="muted mono" style="margin-top:48px"><a href="/articles/">← all writing</a></p>
+</article>
+</main>
+<footer class="site-footer" id="contact">
+  <a class="email" href="mailto:michael@michaelmetternich.nl">michael@michaelmetternich.nl</a>
+  <a class="icon" href="https://www.linkedin.com/in/michaelmetternich" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+  <a class="icon" href="https://github.com/mjmetter" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  <a href="/binaries/content/assets/cv/metternich-resume.pdf">cv.pdf</a>
+  <span class="credit">built with Bloomreach Experience Manager (community edition)</span>
+</footer>
+</div>
+</body>
+</html>
