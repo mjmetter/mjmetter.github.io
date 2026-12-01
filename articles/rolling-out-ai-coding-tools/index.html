@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rolling out AI coding tools to a big engineering org · Michael Metternich</title>
+<meta name="description" content="I led the rollout of AI coding tools across an engineering organization of about 255 people, from a pilot to more than 160 active users. It didn&#39;t take off when the tools arrived. It took off when a few engineers changed how they worked and others could see it. Here is how it went, phase by phase, and what I would put in place earlier next time.">
+<meta name="theme-color" content="#0E1116">
+<link rel="canonical" href="https://michaelmetternich.com/articles/rolling-out-ai-coding-tools/">
+
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site-header">
+  <a class="home" href="/">Michael Metternich</a>
+  <nav aria-label="Main"><a href="/experience/">experience</a>
+    <a href="/articles/">writing</a>
+    <a href="/#contact">contact</a>
+    <a class="cv" href="/binaries/content/assets/cv/metternich-resume.pdf">cv.pdf</a>
+    <a class="lang" href="https://michaelmetternich.nl/" hreflang="nl" lang="nl">nederlands</a></nav>
+</header>
+<main>
+
+<article class="article">
+  <p class="period"><time datetime="2026-12-01">1 December 2026</time></p>
+  <h1>Rolling out AI coding tools to a big engineering org</h1>
+  <p class="introduction">I led the rollout of AI coding tools across an engineering organization of about 255 people, from a pilot to more than 160 active users. It didn&#39;t take off when the tools arrived. It took off when a few engineers changed how they worked and others could see it. Here is how it went, phase by phase, and what I would put in place earlier next time.</p>
+  
+  <div class="prose"><h2>Phase 1: accounts for whoever wanted one</h2>
+
+<p>It started with GitHub Copilot. The CTO and I told the whole engineering organization that accounts were available, and enthusiastic engineers asked for one and tried it on their own work. The results varied a lot from person to person. Some found it useful, many found it a better autocomplete, and few (if any) really changed how they worked.</p>
+
+<h2>Phase 2: a platform nobody knew how to use yet</h2>
+
+<p>When ChatGPT became available for businesses, we bought a dedicated account whose terms kept our data out of model training, and I pushed for people to start using it. I set it up with three environments: one for individual use, a sandbox for engineers working with customer data in customer projects, and a production environment for a few integrations in our products.</p>
+
+<p>Usage stayed well below what we had committed to. The reason was simple: nobody really knew how to use it in their day-to-day work, and as a chat client without access to the code it made too many mistakes to be worth the effort. Having the tool was not the bottleneck.</p>
+
+<p>What came next was infrastructure. The SRE team identified a need to build a gateway that routed model access through one place, for cost and security visibility and for choosing which models to use for what. It made it possible to understand how the models were being used and to set things up properly, and it was ready just as the next phase started.</p>
+
+<h2>Phase 3: take-off, through a few engineers</h2>
+
+<p>It changed when one of our engineering managers started using AI seriously, with the gateway to set it up properly, and we set up an AI chapter: a group across teams to share what worked. From there, code review agents were built in two product groups, independently of each other, and a handful of engineers fundamentally changed their way of working.</p>
+
+<p>That was the turning point, and not because of a tool. Others could now see colleagues they respected getting more done, on the same codebases, with the same constraints.</p>
+
+<h2>Phase 4: spreading it, one pair at a time</h2>
+
+<p>Once it was clear those engineers had become more effective, others wanted in. The approach that worked best was the simplest: a pair programming session between an engineer experienced with AI and someone eager to learn. Not a presentation, not a guide, but real work together. Some picked it up in one session, others needed several. By the end, more than 160 of the 255 engineers were active users.</p>
+
+<p>Settling on tools was harder than expected. Cursor arrived a few months before Claude Code, and by the time Claude Code came along, many engineers had built their habits around Cursor; front-end engineers especially preferred to stay with it. There was no real way to establish which of the two was better for our work, so we supported both. Even retiring the older tools was hard: some engineers were genuinely attached to Copilot.</p>
+
+<h2>Phase 5: the problems, and formalizing</h2>
+
+<p>Spreading fast is also when the problems showed up. Engineers who had changed their way of working now produced far more code than before, and senior engineers got stuck reviewing it, doing little else. At the same time, some authors stopped reviewing their own code, because the tool had written it and it looked right, so the reviewers were the only check. In production, we had issues where a single fix was rolled out to every ring of customers at once, instead of one ring at a time.</p>
+
+<p>So I was asked to formalize the rollout. With the security team I set up training that every engineer had to complete, on the risks and on how access to the tools and data works. I published best practices, and turned the AI chapter from an informal group into a standing part of the organization.</p>
+
+<p>The guardrails from this phase show up in the best thing we built. An agent on Claude Code was triggered by every serious alert: it read the monitoring output, the logs and the infrastructure configuration, and opened a merge request with a proposed fix, ready by the time the engineer on duty looked at it. It could only propose. A human approved every change, anything more than a resource change couldn&apos;t be approved from a phone, and no change could reach more than one ring at once.</p>
+
+<p>To see what all of this did to delivery, I built a dashboard on outcomes instead of volume, which became <a href="/articles/measuring-an-ai-rollout/">EPI</a>. Measured that way, the picture was mixed: stability improved in most places, deployment frequency stayed flat, and not every team improved.</p>
+
+<h2>What I&apos;d do first next time</h2>
+
+<p><strong>Formalize before you spread, not after.</strong> The training, the review rules and the ring-by-ring rollout all came after problems made them necessary. They cost little to put in place, and they belong at the start of the phase where tools spread beyond the enthusiasts. Plan for review capacity too: when some engineers produce several times more code, review becomes the bottleneck, and it lands on your most senior people.</p>
+
+<p><strong>Code access before chat.</strong> A chat client that can&apos;t see your code produces answers that sound right and often aren&apos;t. That is obvious in hindsight, but at the time nobody knew it, not even the companies building the models. Today I would start with tools that work in the codebase.</p>
+
+<p><strong>Expect to support more than one tool.</strong> Once engineers have built their workflow around a tool, moving them to another is a negotiation, and a fair one, and while the tools change this fast there is no reliable way to pick a winner. Budget for supporting two, and be firm only about retiring the ones nobody should still be using.</p>
+
+<p><strong>One governance rail before scale.</strong> The gateway covered what went through it. Other tools and product integrations reached the models through their own channels, so cost and usage were split across several sources by the way the rollout was built, and I ended up building a dashboard to combine them. Next time, everything goes through one rail from the first day, or at least reports into one.</p>
+
+<p><strong>Visibility from day one, especially when cost isn&apos;t the constraint.</strong> When speed matters more than spend, it is tempting to postpone the cost reporting. That is exactly when to build it. Whenever I&apos;m told not to worry about something, that is where I build in visibility first.</p>
+
+<p><strong>Agree on expectations and on how you&apos;ll judge it, before the numbers come in.</strong> AI tools make some work much faster and some slower, at least at first. When expected delivery runs ahead of that, engineers and managers both end up frustrated. Agreeing up front on what should change, and which outcome metrics count, keeps the discussion on the work instead of on whichever number looks best.</p>
+
+<h2>If you&apos;re about to do this</h2>
+
+<ol>
+ <li>Give access to whoever wants it, and watch who gets results.</li>
+ <li>Find the engineers who change how they work, give them a chapter, and make their results visible.</li>
+ <li>Spread it by pairing an experienced engineer with an eager one on real work.</li>
+ <li>Before it spreads: mandatory training on the risks, a rule that authors review what the AI wrote before anyone else does, review capacity for your seniors, and changes rolled out one ring at a time.</li>
+ <li>Tools that work in the codebase (expect two), behind one gateway, with cost and usage reporting from day one.</li>
+ <li>Agree with the managers on the outcome metrics, and on what &quot;working&quot; means, before you start.</li>
+</ol></div>
+  <p class="muted mono" style="margin-top:48px"><a href="/articles/">← all writing</a></p>
+</article>
+</main>
+<footer class="site-footer" id="contact">
+  <a class="email" href="mailto:michael@michaelmetternich.nl">michael@michaelmetternich.nl</a>
+  <a class="icon" href="https://www.linkedin.com/in/michaelmetternich" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+  <a class="icon" href="https://github.com/mjmetter" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  <a href="/binaries/content/assets/cv/metternich-resume.pdf">cv.pdf</a>
+  <span class="credit">built with Bloomreach Experience Manager (community edition)</span>
+</footer>
+</div>
+</body>
+</html>
