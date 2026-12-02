@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building a tool with my own workflow, and dropping the part that didn&#39;t fit · Michael Metternich</title>
+<meta name="description" content="Every article on this site went through a Markdown draft, a hand-made YAML conversion and a CMS restart. So I built an API that takes the Markdown directly, using the workflow skill I wrote about in the previous article. Here is how that went, including the step I skipped.">
+<meta name="theme-color" content="#0E1116">
+<link rel="canonical" href="https://michaelmetternich.com/articles/building-a-tool-with-my-own-workflow/">
+
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site-header">
+  <a class="home" href="/">Michael Metternich</a>
+  <nav aria-label="Main"><a href="/experience/">experience</a>
+    <a href="/articles/">writing</a>
+    <a href="/#contact">contact</a>
+    <a class="cv" href="/binaries/content/assets/cv/metternich-resume.pdf">cv.pdf</a>
+    <a class="lang" href="https://michaelmetternich.nl/" hreflang="nl" lang="nl">nederlands</a></nav>
+</header>
+<main>
+
+<article class="article">
+  <p class="period"><time datetime="2026-12-02">2 December 2026</time></p>
+  <h1>Building a tool with my own workflow, and dropping the part that didn&#39;t fit</h1>
+  <p class="introduction">Every article on this site went through a Markdown draft, a hand-made YAML conversion and a CMS restart. So I built an API that takes the Markdown directly, using the workflow skill I wrote about in the previous article. Here is how that went, including the step I skipped.</p>
+  
+  <div class="prose"><h2>The itch</h2>
+<p>The articles on this site start as Markdown drafts. I review them, ask for changes, and once a draft is good it goes into the CMS. Until now that meant a script that converted the Markdown to the CMS&apos;s YAML format, and a restart of the CMS to load it. Changes after that went through the CMS editor by hand.</p>
+<p>That works for one article. After five, the restart in the middle of every round was getting frustrating. What I wanted was simple: send the Markdown file to the running CMS, and have it create or update the article.</p>
+<h2>Running the skill on it</h2>
+<p>In the <a href="/articles/a-workflow-that-runs-best-practices/">previous article</a> I wrote that I use my sdlc skill less and less for my own work. This was a good test of whether it still earns its place: a new piece of code, in a product with thin documentation, that I wanted to publish as open source.</p>
+<p><strong>Brainstorm.</strong> Claude proposed three approaches. The one we picked converts the Markdown on the server and creates documents through the CMS&apos;s own workflow, the same path the editor uses, so versions, preview and publishing behave as they should. Two decisions came out of the discussion. An import goes to preview by default, so I can review the article in the editor before it goes live. And updates need an explicit identifier: Claude&apos;s first proposal was to overwrite any document with the same name, and I didn&apos;t want a typo in a file name to overwrite an article. Now a new document returns its ID, the send script writes it into the draft, and only a draft with that ID can update it.</p>
+<p><strong>Planning.</strong> A planning agent on a stronger model wrote the plan. The best part of this phase was that it didn&apos;t guess. Documentation for this version is thin, so it read the product&apos;s libraries directly, and found what the plan depended on: where the CMS lets you register your own REST endpoint, how that endpoint logs the user in, and that the logged-in session never reaches your own code without a small extra class. The plan came out bigger than I expected, about fifteen classes, with a table that mapped every decision from the brainstorm to a test. I kept it as it was. The strict validation is what makes it safe to point at a real CMS.</p>
+<p><strong>Implementation.</strong> I chose the autonomous mode. A second agent wrote the code and the tests, ran a security review and a quality pass, and came back with 74 passing tests and five security fixes, such as error messages that no longer leak internal details and a send script that refuses credentials that could break its configuration.</p>
+<p>It also came back with a lesson about the skill. The review steps call other Claude Code commands, and some of those assume a repository with a remote, or start agents of their own. Inside an agent, in a brand-new repository, they didn&apos;t run, so the agent did those passes by hand. The result was fine, but a workflow that depends on its environment needs to say so.</p>
+<h2>What only the real CMS showed</h2>
+<p>Unit tests can&apos;t tell you whether a CMS accepts what you send it. So before I approved anything, the new API ran against my local CMS: create, update, publish, the wrong password, an unknown field, a document that doesn&apos;t exist. All of it worked on the first run, including the parts that talk to the workflow, which no unit test covered.</p>
+<p>Two problems only showed up by looking at what it actually produced. Every link in the article got a <code>nofollow</code> marker from the Markdown library&apos;s safety option, which is wrong for links between my own articles. And every update warned that the folder would be ignored, because every draft names its folder. Neither was a bug a test would have caught, because nobody had thought to write that test. Both were fixed test first, in a few minutes.</p>
+<p>Two checks I couldn&apos;t do: a user without the right role, and a document opened by someone else in the editor. On a laptop with one user, those stay untested.</p>
+<h2>The step I skipped</h2>
+<p>The last phase of the skill commits, opens a pull request and follows the review. At Bloomreach that was the right ending for two reasons: a code review agent started on every pull request, and it was the natural moment for a colleague to look at the change.</p>
+<p>Here, neither applies. I&apos;m alone, there is no review agent, and the review had already happened: the security pass, the quality pass, the tests against the real CMS and my approval of the diff. A pull request would have been ceremony. So I merged it straight into the main branch and published the repository.</p>
+<p>One more check before publishing was worth it: the repository contained the instructions file for Claude, with local paths from my laptop. Nothing secret, but nothing that belongs in a public repository either, so it went out of the history before the first push.</p>
+<h2>What I took from it</h2>
+<ul>
+<li><strong>The skill still pays off for new code in an unfamiliar codebase.</strong> The brainstorm caught the overwrite risk, the plan was grounded in the actual product, and the tests came first. I wouldn&apos;t have been that disciplined in an evening on my own.</li>
+<li><strong>Use the parts of a process that fit the situation.</strong> The skill was written for teams. Alone, the pull request adds nothing, and skipping it was a decision, not a shortcut.</li>
+<li><strong>Look at the real output, not just the test results.</strong> The two problems I found were in what it produced, not in whether it ran.</li>
+<li><strong>Build the tool when the friction repeats.</strong> One restart is nothing. A restart in every review round is worth an afternoon.</li>
+</ul>
+<h2>Try it yourself</h2>
+<p>The Markdown import is open source under the MIT licence: <a href="https://github.com/mjmetter/brxm-markdown-import">github.com/mjmetter/brxm-markdown-import</a>. Add it to your CMS, restart once, and send a Markdown file with a few lines of front matter. This article went into the CMS that way.</p></div>
+  <p class="muted mono" style="margin-top:48px"><a href="/articles/">← all writing</a></p>
+</article>
+</main>
+<footer class="site-footer" id="contact">
+  <a class="email" href="mailto:michael@michaelmetternich.nl">michael@michaelmetternich.nl</a>
+  <a class="icon" href="https://www.linkedin.com/in/michaelmetternich" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+  <a class="icon" href="https://github.com/mjmetter" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  <a href="/binaries/content/assets/cv/metternich-resume.pdf">cv.pdf</a>
+  <span class="credit">built with Bloomreach Experience Manager (community edition)</span>
+</footer>
+</div>
+</body>
+</html>
