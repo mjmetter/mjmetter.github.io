@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Best practices nobody reads, or a workflow that runs them · Michael Metternich</title>
+<meta name="description" content="When we set up training for AI coding tools, we wrote down best practices. Then I turned them into a Claude Code skill that runs the whole path from problem to pull request, with a human approving the parts that matter. Here is how it works, where it fell short, and why I use it less myself now.">
+<meta name="theme-color" content="#0E1116">
+<link rel="canonical" href="https://michaelmetternich.com/articles/a-workflow-that-runs-best-practices/">
+
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site-header">
+  <a class="home" href="/">Michael Metternich</a>
+  <nav aria-label="Main"><a href="/experience/">experience</a>
+    <a href="/articles/">writing</a>
+    <a href="/#contact">contact</a>
+    <a class="cv" href="/binaries/content/assets/cv/metternich-resume.pdf">cv.pdf</a>
+    <a class="lang" href="https://michaelmetternich.nl/" hreflang="nl" lang="nl">nederlands</a></nav>
+</header>
+<main>
+
+<article class="article">
+  <p class="period"><time datetime="2026-12-02">2 December 2026</time></p>
+  <h1>Best practices nobody reads, or a workflow that runs them</h1>
+  <p class="introduction">When we set up training for AI coding tools, we wrote down best practices. Then I turned them into a Claude Code skill that runs the whole path from problem to pull request, with a human approving the parts that matter. Here is how it works, where it fell short, and why I use it less myself now.</p>
+  
+  <div class="prose"><h2>Best practices on a page don&apos;t run themselves</h2>
+
+<p>During the <a href="/articles/rolling-out-ai-coding-tools/">AI rollout</a>, the security team and I set up training that every engineer had to complete, and out of it came a set of best practices: agree on the approach before writing code, write tests first, review what the AI wrote before anyone else does, look at security when the change touches it, and never let the tool commit on its own.</p>
+
+<p>All sensible, and all easy to skip on a busy day. A list on a wiki page depends on every engineer remembering it, every time. I already worked roughly this way myself, so I wrote my own workflow down as a skill for Claude Code: instructions the tool follows step by step, with the best practices built into the steps instead of next to them.</p>
+
+<h2>What it does</h2>
+
+<p>You start it with a ticket, a description of the problem, or nothing, and it walks through eight phases:</p>
+
+<ol><li><strong>Bootstrap:</strong> read the project&apos;s instructions and detect the language, the build command and whether there are tests.</li><li><strong>Ticket (optional):</strong> link to an existing issue or create one, if an issue tracker is configured.</li><li><strong>Brainstorm:</strong> explore the code, propose two or three approaches with their trade-offs, and agree on a direction with you.</li><li><strong>Plan:</strong> a stronger model writes a detailed plan, including the tests and the pull request description.</li><li><strong>Implement:</strong> a faster model writes failing tests first, then the code, and runs the build, with at most three attempts to get it green.</li><li><strong>Security review:</strong> only when the change touches network calls, secrets, shell commands or untrusted input.</li><li><strong>Quality gate:</strong> a simplification pass and a code review, with the fixes applied and the build still green.</li><li><strong>Commit and pull request:</strong> you approve the diff, then it commits, opens the pull request and follows the CI checks and review comments.</li></ol>
+
+<p>After the plan you choose: let it run implementation, security and quality on its own, or step through each phase with a checkpoint. Either way, nothing is committed before you have seen the diff.</p>
+
+<h2>The design choices that matter</h2>
+
+<p><strong>The human decides at the expensive moments.</strong> You agree on the direction, approve the plan and approve the diff. Everything in between is the tool&apos;s work. Those are the points where a wrong turn costs the most to undo, and where a few minutes of attention save hours.</p>
+
+<p><strong>Every intent gets a test.</strong> The plan contains a table with one row for each point of the agreed direction and the test that proves it. A point without a test is marked as a gap, not quietly dropped. That table is what I read first when I review a plan.</p>
+
+<p><strong>It stops instead of trying forever.</strong> Three failed attempts to get the build green, and it stops and describes the blocker. An agent that keeps trying produces changes nobody wants to review.</p>
+
+<p><strong>Its own output is not trusted blindly.</strong> The plan is written by one agent and read by another, so the skill treats it as data: it only takes the expected sections, and checks the branch name and file paths before using them. Small things, but this is the kind of habit the security training was about.</p>
+
+<p><strong>Security review where it counts.</strong> A full security pass on every typo fix is noise, and noise gets ignored. It runs when the diff touches something that can actually go wrong.</p>
+
+<h2>Trying it on real issues</h2>
+
+<p>To see whether it held up, I used it on issues I picked up myself in our CMS product, to find out whether I could still fix things in that codebase with proper AI tooling. It worked, but not quite the way I hoped. The fixes were never exactly how the engineers on that codebase would have solved it. So in practice it became a starting point: a working fix and a plan that the team then reshaped into their own solution. Each of those issues also improved the skill, wherever a phase turned out to be too loose or too strict.</p>
+
+<p>In codebases that were built with AI from the start, it worked much better. Those have what the skill depends on: written-down conventions and architecture the tool can read, good test coverage, and a build that tells you quickly whether something broke. In an older codebase, much of that knowledge lives in the heads of the people who work on it, and no plan phase can read that.</p>
+
+<h2>Why I use it less now</h2>
+
+<p>For my own work I use it less and less, for three reasons. The tools caught up: Claude Code now has a plan mode, a built-in review and security review, and it follows a project&apos;s instructions much better than it did. I write less code myself, and when I do, it is less about fixing something deep in a codebase and more about building something whole, like this website. And for a site like this one, eight phases felt like overkill. It was built in conversation with Claude Code, in small steps that I checked one by one, without the skill.</p>
+
+<p>That doesn&apos;t make the skill a failure. It did what it was built for: it made the best practices the default path instead of a page to remember. For a team that is just starting with AI tools, that is still where I would begin. Once the habits are in place, you need the scaffolding less.</p>
+
+<h2>What I took from it</h2>
+
+<ul><li><strong>Put the guardrails in the workflow, not in a document.</strong> Engineers follow the path of least resistance, so make the safe path the easy one.</li><li><strong>The codebase matters as much as the tool.</strong> AI does its best work where conventions, tests and architecture are written down. Where they aren&apos;t, expect a starting point rather than the fix the team would have written.</li><li><strong>Scaffolding is allowed to become unnecessary.</strong> A process that makes itself redundant because the habits stuck has done its job.</li></ul>
+
+<h2>Try it yourself</h2>
+
+<p>The skill is open source under the MIT licence: <a href="https://github.com/mjmetter/sdlc-skill">github.com/mjmetter/sdlc-skill</a>. Copy the folder into your Claude Code skills directory and start it with <code>/sdlc</code> in any project with a GitHub remote. It works best in a project that has a <code>CLAUDE.md</code> describing its architecture and conventions, which is worth having anyway.</p></div>
+  <p class="muted mono" style="margin-top:48px"><a href="/articles/">← all writing</a></p>
+</article>
+</main>
+<footer class="site-footer" id="contact">
+  <a class="email" href="mailto:michael@michaelmetternich.nl">michael@michaelmetternich.nl</a>
+  <a class="icon" href="https://www.linkedin.com/in/michaelmetternich" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+  <a class="icon" href="https://github.com/mjmetter" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  <a href="/binaries/content/assets/cv/metternich-resume.pdf">cv.pdf</a>
+  <span class="credit">built with Bloomreach Experience Manager (community edition)</span>
+</footer>
+</div>
+</body>
+</html>
