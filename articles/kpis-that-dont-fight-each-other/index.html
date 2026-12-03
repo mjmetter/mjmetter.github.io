@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KPIs that don&#39;t fight each other · Michael Metternich</title>
+<meta name="description" content="In my last article I wrote that the goals of different people in an organization must not compete. That is easy to say. Here is how I set goals for my own organization, what the research says about why goals end up competing, and what I would measure differently next time.">
+<meta name="theme-color" content="#0E1116">
+<link rel="canonical" href="https://michaelmetternich.com/articles/kpis-that-dont-fight-each-other/">
+
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script>window.goatcounter = { path: (p) => location.host + p };</script>
+<script data-goatcounter="https://michaelmetternich.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="site-header">
+  <a class="home" href="/">Michael Metternich</a>
+  <nav aria-label="Main"><a href="/experience/">experience</a>
+    <a href="/articles/">writing</a>
+    <a href="/#contact">contact</a>
+    <a class="cv" href="/cv/">cv.pdf</a>
+    <a class="lang" href="https://michaelmetternich.nl/" hreflang="nl" lang="nl">nederlands</a></nav>
+</header>
+<main>
+
+<article class="article">
+  <p class="period"><time datetime="2026-12-03">3 December 2026</time></p>
+  <h1>KPIs that don&#39;t fight each other</h1>
+  <p class="introduction">In my last article I wrote that the goals of different people in an organization must not compete. That is easy to say. Here is how I set goals for my own organization, what the research says about why goals end up competing, and what I would measure differently next time.</p>
+  
+  <div class="prose"><p>In <a href="/articles/when-nobody-verifies-anything/">When nobody verifies anything</a> I argued that verifying, cleaning up and running a platform well lose out to new development, and that one of the fixes is goals that don&apos;t compete with each other. I promised that deserved its own article.</p>
+<p>This is the area of the four where I have the least experience. I have set goals for engineering organizations for years, but I never studied how others do it. So this article is three things: what I did, what I found when I looked into the research, and what I would change.</p>
+<h2>Why goals end up competing</h2>
+<p>The problem is old. In 1975 Steven Kerr wrote a paper with a title that says it all: <a href="https://appstate.edu/~steelekm/classes/psy5150/Documents/Kerr1975-95.pdf">On the folly of rewarding A, while hoping for B</a>. Organizations say they want one thing and reward another, and then are surprised that they get what they rewarded.</p>
+<p>Economists Bengt Holmstr&#xf6;m and Paul Milgrom made it more precise in their <a href="https://mitsloan.mit.edu/ideas-made-to-matter/nobel-prize-lecture-lessons-managing-employee-incentives">work on people with more than one task</a>, part of what earned Holmstr&#xf6;m a Nobel prize. If you put a strong reward on the task that is easy to measure, people move their effort away from the tasks that are hard to measure. Sometimes the best answer is a weaker reward, not a better metric.</p>
+<p>That describes engineering well. New features are easy to count. Verifying a fix, cleaning up, keeping the platform fast and cheap: much harder. Put targets on features only, and the rest gets done by whoever still cares, until they stop.</p>
+<p>Two more warnings run through everything I read. Goodhart&apos;s law: when a measure becomes a target, it stops being a good measure. And W. Edwards Deming, who argued against <a href="https://deming.org/?p=5280">numerical targets imposed on people</a> without a way to reach them, because they produce fear and gaming instead of improvement. Deming wasn&apos;t against measuring. He was against using numbers as a stick.</p>
+<h2>Start with what you&apos;re responsible for</h2>
+<p>The first thing I always did was make it explicit, with my own manager, what I was responsible for and in what order. Is the cost of running the platform more important than outages? Than winning new customers? Than shipping the roadmap?</p>
+<p>This sounds obvious, but the order is what matters. Every organization wants all of these. The question is what wins when they collide, and they collide every week. If I don&apos;t know the answer, my teams certainly don&apos;t, and every conflict gets settled by whoever pushes hardest.</p>
+<h2>Two tracks</h2>
+<p>From there I ran two tracks.</p>
+<p><strong>An open monthly review for the whole organization.</strong> Once a month we met to go through a shared document with the KPIs we had set. Anybody in the organization could join and anybody could read the document. On Bloomreach Content the KPIs were uptime per service, hosting cost per service, and the number of P0, P1 and P2 customer issues.</p>
+<p>The numbers were always prepared before the meeting. That turned out to matter more than anything else: the meeting was never about collecting data or arguing about whose numbers were right, but about what the numbers meant. For each KPI we asked whether we needed a project to improve it, and we checked on the projects we had started in earlier meetings.</p>
+<p>When I read about it later, I found that Amazon runs something very similar, the <a href="https://commoncog.com/the-amazon-weekly-business-review/">Weekly Business Review</a>: finance prepares the metrics, leadership discusses them, and the same review repeats at every level of the company.</p>
+<p><strong>Private goals with each direct report.</strong> With each of my direct reports, mostly managers, I kept a document that only the two of us could see. In it we set the goals for the coming year: some taken from the goals of the organization, some they chose for themselves. I encouraged them to do the same with their own reports. Three times a year we explicitly checked where each goal stood, and in our weekly one-on-one there was always room to talk about them.</p>
+<p>The mix matters. Goals that only come from above become tasks. Goals that only come from the person drift away from what the organization needs. Christina Wodtke, who wrote one of the better-known books on OKRs, <a href="https://cwodtke.com/?p=5947">is critical of strict cascading</a> for the same reason: by the time a goal has been passed down a few levels, the people doing the work are left with a list of activities.</p>
+<h2>What I measured, and what I would add</h2>
+<p>Looking back, the open review worked well, but it measured too little. All three of my KPIs were results: uptime, cost, customer issues. Amazon calls these output metrics and separates them from <a href="https://holistics.io/blog/obsess-over-controllable-input-metrics">controllable input metrics</a>, the things a team can directly change that drive those results. With only outputs, we saw that something was wrong, but often late, and without seeing what caused it.</p>
+<p>This is what I would add, with what I learned about each.</p>
+<p><strong>Time to restore, but not as an average.</strong> Mean time to restore (MTTR) is the obvious candidate, and I would add it. But <a href="https://www.infoq.com/articles/incident-metrics-void">research on incident data</a> shows that the average is misleading: most incidents are short and a few are very long, so the mean jumps around. One analysis found that a real 10% improvement in incident duration didn&apos;t reliably show up in the average at all. I would report the median and the worst case, or the minutes customers were actually affected, and keep reading the incident reviews themselves.</p>
+<p><strong>Who found the problem: we or the customer.</strong> Next to the number of P0 to P2 issues, I would track how many we detected ourselves before a customer told us. <a href="https://handbook.gitlab.com/handbook/engineering/infrastructure-platforms/incident-management/metrics/">GitLab aims for more than 80%</a> of its most severe incidents to be detected internally. A customer finding your outage before you do is a monitoring problem, and it shows up in this number long before it shows up in churn.</p>
+<p><strong>Change failure rate and rework.</strong> How often a change causes a problem in production, and how much unplanned work follows. These are the stability measures of <a href="https://dora.dev/guides/dora-metrics/">DORA</a>, Google&apos;s long-running research program on software delivery, and they measure the hot potato from my last article directly: a fix that didn&apos;t fix anything comes back as rework. DORA&apos;s 2024 report found that <a href="https://cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report">more AI adoption went together with lower delivery stability</a>. That is a correlation, not proof, but it is exactly the risk worth watching.</p>
+<p><strong>Cost per customer instead of cost per service.</strong> Total hosting cost goes up when you grow, which makes success look like a problem. The <a href="https://www.finops.org/framework/capabilities/measure-unit-costs/">FinOps Foundation</a> treats cost per customer as the common starting point for unit costs. It also ties directly to how the platform was funded: when cost scales with customers, cost per customer is the number that tells you whether you are getting better.</p>
+<p><strong>How time is split between running and building.</strong> The share of engineering time that goes to keeping things running versus building new things. This is the competition from my last article, made visible. There is no reliable benchmark, and the published ones contradict each other, so I would watch the trend rather than set a target. If the share for running keeps growing, something needs a project.</p>
+<p><strong>On-call load.</strong> Pages per on-call shift and how many come outside working hours. This is where the people who care burn out first. Google&apos;s SRE guidance aims for <a href="https://sre.google/workbook/on-call/">at most two incidents per shift</a>, so there is time to follow up on each one.</p>
+<p><strong>Roadmap predictability, carefully.</strong> I was tempted to add project completion: how much of what we planned we delivered. It is useful, but it is also easy to game. Push it towards 100% and teams learn to commit to less; <a href="https://gitlab.com/gitlab-com/www-gitlab-com/-/issues/7441">GitLab&apos;s own public goals</a> show a 100% target that ended at 64%. I would show it with scope changes listed separately, discuss it, and never make it a target.</p>
+<p>Two things I would keep out of the open review and in the private track: the results of developer experience surveys, and regretted attrition, the good people who leave. They matter, but they are about teams and people, and they belong in a conversation where people can be honest.</p>
+<p>And I would keep the list short. Seven or eight numbers can be discussed in an hour. Twenty become a report nobody reads.</p>
+<h2>Make the trade-off a rule, not a negotiation</h2>
+<p>Measuring cost and reliability next to features isn&apos;t enough if every conflict still has to be negotiated. The person with the deadline usually wins that negotiation.</p>
+<p>Google&apos;s SRE practice solves this with an <a href="https://sre.google/workbook/error-budget-policy/">error budget</a>. Product and operations agree on a reliability target together, for example 99.9% of requests succeed. The 0.1% that may fail is the budget. As long as there is budget left, the team ships features as fast as it likes. When the budget is spent, reliability work comes first, because the policy says so, not because someone won an argument. Google is explicit that it isn&apos;t a punishment. It turns a fight into a rule both sides signed up for.</p>
+<p>The same idea works for operational work. Google caps it at <a href="https://sre.google/sre-book/eliminating-toil/">50% of an SRE&apos;s time</a>; above that, the excess goes back to the product team that caused it. That gives the product team a direct reason to build things that are easy to run.</p>
+<p>This is what &quot;KPIs that don&apos;t compete&quot; looks like in practice. Not everyone measured on everything, but a shared goal with an agreed rule for what wins when.</p>
+<h2>Pair every number with its counterweight</h2>
+<p>The last lesson is the oldest. Andy Grove, Intel&apos;s former CEO, wrote in High Output Management that every indicator should be <a href="https://www.holistics.io/blog/beware-what-you-measure-the-principle-of-pairing-indicators">paired with one that measures its side effect</a>: output with quality, inventory with stockouts. A number pulls your attention towards itself, like a bicycle goes where you look.</p>
+<p>For an engineering organization:</p>
+<ul>
+<li><strong>Deployment frequency</strong> with change failure rate.</li>
+<li><strong>Features delivered</strong> with rework and reopened issues.</li>
+<li><strong>Hosting cost</strong> with uptime, or the error budget.</li>
+<li><strong>Roadmap predictability</strong> with scope changes.</li>
+<li><strong>Incidents resolved</strong> with incidents customers found first.</li>
+<li><strong>Time spent building</strong> with time spent running, and on-call load.</li>
+</ul>
+<p>A pair is much harder to game than a single number, because winning on one side shows up as losing on the other. And it keeps the conversation where Wodtke says it belongs: the conversation is more important than the number.</p>
+<h2>What I would do next time</h2>
+<ol>
+<li>Agree explicitly what you are responsible for, and in what order.</li>
+<li>Run an open review with prepared numbers, where the meeting is about what they mean.</li>
+<li>Measure the causes, not only the results: detection, change failure rate, time split, on-call load.</li>
+<li>Pair every number with its counterweight.</li>
+<li>Turn the most common conflict into a rule, like an error budget, so it doesn&apos;t have to be fought every week.</li>
+<li>Keep individual and team health in a private track where people can be honest.</li>
+</ol>
+<p>None of this works if the person setting the goals doesn&apos;t understand what goes on in the teams and doesn&apos;t genuinely care about the outcome. KPIs make that care visible and harder to ignore. They can&apos;t replace it.</p></div>
+  <p class="muted mono" style="margin-top:48px"><a href="/articles/">← all writing</a></p>
+</article>
+</main>
+<footer class="site-footer" id="contact">
+  <a class="email" href="mailto:michael@michaelmetternich.nl">michael@michaelmetternich.nl</a>
+  <a class="icon" href="https://www.linkedin.com/in/michaelmetternich" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+  <a class="icon" href="https://github.com/mjmetter" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  <a href="/cv/">cv.pdf</a>
+  <span class="credit">built with Bloomreach Experience Manager (community edition)</span>
+</footer>
+</div>
+</body>
+</html>
