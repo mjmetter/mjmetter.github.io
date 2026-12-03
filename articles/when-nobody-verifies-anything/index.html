@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When nobody verifies anything · Michael Metternich</title>
+<meta name="description" content="A post about AI chains in which nobody checks the work struck a nerve with me, and with many engineers I talk to. I don&#39;t think the tools are the problem. Verifying, like cleaning up and running a platform well, is work that competes with building new things and usually loses. Here is how I would fix that, at four levels.">
+<meta name="theme-color" content="#0E1116">
+<link rel="canonical" href="https://michaelmetternich.com/articles/when-nobody-verifies-anything/">
+
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script>window.goatcounter = { path: (p) => location.host + p };</script>
+<script data-goatcounter="https://michaelmetternich.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="site-header">
+  <a class="home" href="/">Michael Metternich</a>
+  <nav aria-label="Main"><a href="/experience/">experience</a>
+    <a href="/articles/">writing</a>
+    <a href="/#contact">contact</a>
+    <a class="cv" href="/cv/">cv.pdf</a>
+    <a class="lang" href="https://michaelmetternich.nl/" hreflang="nl" lang="nl">nederlands</a></nav>
+</header>
+<main>
+
+<article class="article">
+  <p class="period"><time datetime="2026-12-03">3 December 2026</time></p>
+  <h1>When nobody verifies anything</h1>
+  <p class="introduction">A post about AI chains in which nobody checks the work struck a nerve with me, and with many engineers I talk to. I don&#39;t think the tools are the problem. Verifying, like cleaning up and running a platform well, is work that competes with building new things and usually loses. Here is how I would fix that, at four levels.</p>
+  
+  <div class="prose"><h2>The post</h2>
+<p>A <a href="https://www.reddit.com/r/softwareengineer/s/wk2UsTQvrh">post on r/softwareengineer</a> describes a chain that many engineers will recognize, at a company that went all in on AI. A bot reads a customer&apos;s support ticket and writes a dense bug report, full of assumptions. Another bot suggests a root cause, which according to the author was wrong about 60% of the time, because it stopped at the first red herring. A product manager skims it and passes it on. A developer under pressure to keep up skims it and hands it to a coding agent, which adds its own assumptions. A reviewer, perhaps with a review bot, approves the result.</p>
+<p>The author&apos;s conclusion: nobody verified anything, and nobody read more than three lines. The only person doing real work is whoever checks what was built, usually the one person who still cares. It&apos;s a game of hot potato.</p>
+<p>I hear the same story from former colleagues and from engineers I talk to, in different words.</p>
+<h2>What I recognize</h2>
+<p>I haven&apos;t seen that whole chain in one place. But when I <a href="/articles/rolling-out-ai-coding-tools/">rolled out AI coding tools</a> across a large engineering organization, I saw the pieces. Engineers who had changed their way of working produced far more code, and senior engineers ended up doing little else but reviewing it. Some authors stopped reviewing their own code, because the tool had written it and it looked right, so the reviewer became the only check.</p>
+<p>The post adds the step that makes it worse: the reviewer is a bot too. Then there is no check left, only a series of handovers.</p>
+<h2>Verifying is work nobody budgets for</h2>
+<p>None of the tools in that chain is the problem on its own. A summary of a support ticket is useful, and so is a suggested root cause or a coding agent. What breaks is that every step is rewarded for passing the work on, and no step is rewarded for checking it.</p>
+<p>I think there is a deeper reason, and it predates AI. In many organizations there is no longer a clear split between operations and development, neither in the org chart nor in the budget. That has real advantages. There is no wall to throw things over anymore, and the people who build something see what it does in production. But it also means that cleaning up, keeping the platform fast and cheap, and checking that a fix actually fixed something all compete with new development for the same people and the same time.</p>
+<p>When nobody has a clear goal for a fast, cost efficient, correct platform, or when only a small part of the organization has that goal and it competes with the goals everyone else has, that work loses. Every time, until something goes badly wrong.</p>
+<p>Verifying is the same kind of work. It takes time and shows up nowhere, while a ticket, a pull request or an approval shows up everywhere. The post calls the result performance theater, and that&apos;s the right name. AI didn&apos;t create this. It made producing the visible part almost free, so the gap between what gets seen and what gets checked grows faster than before.</p>
+<h2>Fixing it at four levels</h2>
+<p>A single tool or rule won&apos;t fix an incentive problem. I would work on four levels at once.</p>
+<h3>1. Make the right thing easy for developers</h3>
+<p>If checking takes extra effort, it gets skipped under pressure. So it has to be part of the way work flows, not an extra step on top.</p>
+<p>That is what my <a href="/articles/a-workflow-that-runs-best-practices/">workflow skill</a> for Claude Code is for: it runs the path from problem to pull request, with a human approving the direction, the plan and the diff. Reading the post, I saw it had a gap. It started at the ticket, and if the ticket is already a pile of assumptions, the skill builds a tidy, well-tested plan on top of them. So I added a phase before any planning:</p>
+<ul>
+<li><strong>Find the original report.</strong> The words of the person who ran into the problem, not a summary. The skill looks for signs that a ticket was generated, such as confident claims without evidence and no quotes from the reporter, and keeps looking for the source.</li>
+<li><strong>Restate it in your own words.</strong> The developer describes, in two or three sentences, what the reporter did, what happened and what should have happened. The skill deliberately doesn&apos;t offer a draft to accept, because a ready-made summary invites a click instead of reading.</li>
+<li><strong>Reproduce it.</strong> For a bug, preferably as a test that fails because of the reported symptom. That test has to pass after the fix. If the bug can&apos;t be reproduced, the skill stops and asks what to do. Skipping is allowed, but it shows up at the top of the pull request.</li>
+</ul>
+<p>I haven&apos;t used this phase on a real bug yet, so I don&apos;t know how it holds up. And a skill can only make verifying easier and skipping visible. In a team that rewards speed over correctness, &quot;restate the problem&quot; becomes a sentence typed in a hurry. That is why the other three levels matter.</p>
+<h3>2. Show management and product what matters</h3>
+<p>Engineering managers and product managers steer on what they can see. If all they see is tickets closed, pull requests merged or AI usage, they reward exactly the chain the post describes.</p>
+<p>That is why I built <a href="/articles/measuring-an-ai-rollout/">EPI</a> around outcomes: how often teams ship, how often a change breaks something, how fast they recover. Reopened tickets and rework belong in the same picture. Those numbers make skimming visible, because a fix that didn&apos;t fix anything comes back. Measure volume and you get volume.</p>
+<h3>3. Set KPIs that don&apos;t compete</h3>
+<p>This one deserves its own article, and a lot has been written about it already. The most important part is simple to say and hard to do: the goals of different people in the organization must not compete with each other, and all of them must lead to one clear company goal.</p>
+<p>If developers are measured on features and a small platform team on cost and stability, the two will fight, and the features will win because there are more people behind them. If everyone shares a goal that includes what the platform costs and whether the customer&apos;s problem is actually solved, cleaning up and verifying stop being someone else&apos;s job.</p>
+<h3>4. Make it clear why caring matters</h3>
+<p>Almost everybody starts a job wanting to build something great. People lose that along the way when they see that it doesn&apos;t matter what they do, or worse, that it hurts them: the ones who are careful get more work, and nobody notices. The three people in the post who still verify are on their way there.</p>
+<p>So engineers need to see what caring brings them. On Bloomreach Content we did that by giving savings back to the team. When the platform ran more efficiently, the money we saved went into hiring more people for that team. For another team the reward might be something else, like an outing or something they choose themselves. What matters is that the people who did the work feel the result.</p>
+<p>It helped that the budget made the link visible. I put the operations and SRE engineers on the cost of goods sold budget (COGS), which scales with the number and size of customers, while the application team was funded from the operating budget (OPEX). Engineers didn&apos;t care about this at first, and some disliked the term &quot;COGS&quot;, which I understand. But once it was clear that running the platform efficiently meant more people on their own team, they loved it. Over time the platform went from a margin under 50% to above 95%.</p>
+<p>This only works if the person setting the incentive understands what actually goes on in the team and genuinely cares themselves. An incentive designed from a spreadsheet gets gamed like any other metric.</p>
+<h2>Where I disagree</h2>
+<p>The post ends with: find the three people out of twenty who care and can verify, and work with them. I understand the frustration, but as a strategy it&apos;s a surrender. Those three are the ones catching every hot potato, and they burn out first.</p>
+<p>The job of engineering leadership is to build the system in which the other seventeen care too: tools that make the careful path the easy one, insight into what actually reaches the customer, goals that pull in the same direction, and a visible reward for doing the work properly. AI made skimming cheaper. That doesn&apos;t make caring less important. It makes building a system that rewards caring more important.</p></div>
+  <p class="muted mono" style="margin-top:48px"><a href="/articles/">← all writing</a></p>
+</article>
+</main>
+<footer class="site-footer" id="contact">
+  <a class="email" href="mailto:michael@michaelmetternich.nl">michael@michaelmetternich.nl</a>
+  <a class="icon" href="https://www.linkedin.com/in/michaelmetternich" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+  <a class="icon" href="https://github.com/mjmetter" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  <a href="/cv/">cv.pdf</a>
+  <span class="credit">built with Bloomreach Experience Manager (community edition)</span>
+</footer>
+</div>
+</body>
+</html>
