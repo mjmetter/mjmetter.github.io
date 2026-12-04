@@ -6,7 +6,14 @@
   <atom:link href="https://michaelmetternich.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Engineering leader for platforms, infrastructure and what they cost to run</description>
   <language>en</language>
-  <lastBuildDate>Thu, 03 Dec 2026 14:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 14:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Which customers make you money?</title>
+    <link>https://michaelmetternich.com/articles/which-customers-make-you-money/</link>
+    <guid isPermaLink="true">https://michaelmetternich.com/articles/which-customers-make-you-money/</guid>
+    <pubDate>Fri, 04 Dec 2026 14:00:00 GMT</pubDate>
+    <description>When I took over a hosting platform, nobody knew which customers were profitable, and every request for more resources was treated as a technical problem. Splitting costs into what it takes to serve a customer and what it takes to build the product changed that. Here is how we did it, the three margins we used, and what I would watch out for.</description>
+  </item>
   <item>
     <title>KPIs that don&#39;t fight each other</title>
     <link>https://michaelmetternich.com/articles/kpis-that-dont-fight-each-other/</link>
