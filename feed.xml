@@ -6,7 +6,21 @@
   <atom:link href="https://michaelmetternich.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Engineering leader for platforms, infrastructure and what they cost to run</description>
   <language>en</language>
-  <lastBuildDate>Fri, 04 Dec 2026 14:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 14:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Keeping up with vulnerabilities</title>
+    <link>https://michaelmetternich.com/articles/keeping-up-with-vulnerabilities/</link>
+    <guid isPermaLink="true">https://michaelmetternich.com/articles/keeping-up-with-vulnerabilities/</guid>
+    <pubDate>Tue, 08 Dec 2026 14:00:00 GMT</pubDate>
+    <description>Scanning your dependencies is the easy part. Deciding what to update, who owns a finding and how fast customers get the fix is where it goes wrong. Here is how I would set it up now, and where I changed my mind.</description>
+  </item>
+  <item>
+    <title>How much security is enough?</title>
+    <link>https://michaelmetternich.com/articles/how-much-security-is-enough/</link>
+    <guid isPermaLink="true">https://michaelmetternich.com/articles/how-much-security-is-enough/</guid>
+    <pubDate>Mon, 07 Dec 2026 23:00:00 GMT</pubDate>
+    <description>The security team will always find the investment too small, and from a purely financial point of view it is easy to find it too big. As an engineering director, finding the balance is your job. Here is how I approached it, and what the research says.</description>
+  </item>
   <item>
     <title>Which customers make you money?</title>
     <link>https://michaelmetternich.com/articles/which-customers-make-you-money/</link>

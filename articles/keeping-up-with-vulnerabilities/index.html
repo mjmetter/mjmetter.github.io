@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keeping up with vulnerabilities · Michael Metternich</title>
+<meta name="description" content="Scanning your dependencies is the easy part. Deciding what to update, who owns a finding and how fast customers get the fix is where it goes wrong. Here is how I would set it up now, and where I changed my mind.">
+<meta name="theme-color" content="#0E1116">
+<link rel="canonical" href="https://michaelmetternich.com/articles/keeping-up-with-vulnerabilities/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Keeping up with vulnerabilities">
+<meta property="og:description" content="Scanning your dependencies is the easy part. Deciding what to update, who owns a finding and how fast customers get the fix is where it goes wrong. Here is how I would set it up now, and where I changed my mind.">
+<meta property="og:url" content="https://michaelmetternich.com/articles/keeping-up-with-vulnerabilities/">
+<meta property="og:site_name" content="Michael Metternich">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://michaelmetternich.com/binaries/content/gallery/website/images.jpeg">
+<meta property="article:published_time" content="2026-12-08T14:00:00.000Z">
+<meta property="article:author" content="Michael Metternich">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="Michael Metternich" href="https://michaelmetternich.com/feed.xml">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script>window.goatcounter = { path: (p) => location.host + p };</script>
+<script data-goatcounter="https://michaelmetternich.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="site-header">
+  <a class="home" href="/">Michael Metternich</a>
+  <nav aria-label="Main"><a href="/experience/">experience</a>
+    <a href="/articles/">writing</a>
+    <a href="/#contact">contact</a>
+    <a class="cv" href="/cv/">cv.pdf</a>
+    <a class="lang" href="https://michaelmetternich.nl/" hreflang="nl" lang="nl">nederlands</a></nav>
+</header>
+<main>
+
+<article class="article">
+  <p class="period"><time datetime="2026-12-08">8 December 2026</time></p>
+  <h1>Keeping up with vulnerabilities</h1>
+  <p class="introduction">Scanning your dependencies is the easy part. Deciding what to update, who owns a finding and how fast customers get the fix is where it goes wrong. Here is how I would set it up now, and where I changed my mind.</p>
+  
+  <div class="prose"><p>In <a href="/articles/how-much-security-is-enough/">How much security is enough?</a> I argued that the right amount of security depends on the state of the product, its customers and its exposure. Some things I would want regardless: a vulnerability scan on every external package, a clear process for security findings, and an overview of all of them. This article is about those.</p>
+<h2>Update by default</h2>
+<p>Most of the code in a modern product is not written by your own engineers, and attackers know it. In the latest OWASP Top 10, the best-known list of web application risks, <a href="https://owasp.org/Top10/2025/A03_2025-Software_Supply_Chain_Failures/">software supply chain failures</a> entered at number three. Verizon&apos;s yearly breach report found that <a href="https://www.verizon.com/about/news/2025-data-breach-investigations-report">third parties were involved in 30% of breaches</a>, double the year before, and that exploiting a known vulnerability was how 20% of breaches started.</p>
+<p>The usual objection to scanning everything is noise. A scanner reports every vulnerable package, and most of those vulnerabilities are in code your product never calls. Research on dependency scanners found that only a <a href="https://arxiv.org/pdf/2108.12078">small fraction of alerts concern code that can actually run</a>. For years the advice was to triage: check whether the vulnerable code is reachable, and only fix what is.</p>
+<p>I think that advice has aged. Two things changed.</p>
+<p>First, updating got cheap. With AI tooling, updating a dependency, fixing what the update breaks and verifying the release often takes less effort than proving that a vulnerability can&apos;t be reached in your particular case.</p>
+<p>Second, attackers got faster. Google&apos;s Mandiant measured the time between a vulnerability becoming public and its first exploitation: on average <a href="https://cloud.google.com/blog/topics/threat-intelligence/time-to-exploit-trends-2023">5 days, down from 32</a> a few years earlier. And AI is lowering the <a href="https://labs.cloudsecurityalliance.org/research/csa-whitepaper-llm-exploit-automation-threat-landscape-20260/">cost and skill needed to turn a published vulnerability into a working exploit</a>. A niche vulnerability that nobody would bother with used to be a reasonable risk to accept. When writing an exploit costs almost nothing, niche no longer means safe.</p>
+<p>So my default now is to update, not to triage. With a few rules.</p>
+<ul>
+<li><strong>Patch releases go in automatically, after a short wait and with green tests.</strong> Patch releases are supposed to never break anything. Mostly they don&apos;t, but research on Maven Central found that <a href="https://arxiv.org/abs/2110.07889">breaking changes in minor and patch releases still happen</a>. And attackers know you merge patch releases automatically: worms like Shai-Hulud spread by publishing a new patch version of a popular package, which stayed online for hours before it was removed. A <a href="https://securitylabs.datadoghq.com/articles/dependency-cooldowns/">cooldown</a> of a few days before a new version is installed avoids most of that. Package managers like pnpm and Yarn, and update tools like Renovate, have a setting for it.</li>
+<li><strong>An actively exploited vulnerability skips the queue.</strong> No cooldown, no waiting for the next release.</li>
+<li><strong>Bigger updates go through the normal release process,</strong> with a limit on how far behind you may fall. Most libraries only fix the latest major version. If you stay on an old one, the security fix you need will one day only exist in a version you are two steps behind, and you will make that jump under pressure.</li>
+<li><strong>Runtimes and frameworks on a long-term support version,</strong> and upgraded well before the end of its life. <a href="https://endoflife.date">endoflife.date</a> tracks those dates for most of them.</li>
+</ul>
+<p>One condition makes all of this work: tests you trust. Updating is only cheap if your tests tell you when an update broke something. That deserves its own article.</p>
+<h2>Who owns a finding</h2>
+<p>The second thing I would always want is a clear process for security findings. Ours changed over time, and its weak spots taught me more than the process itself.</p>
+<p>We started with a weekly meeting where we triaged everything that came in: issues generated automatically from security scans, findings from the yearly security test by an outside company, and customer issues that were escalated to engineering. Each finding went to the backlog of the team responsible for that part of the product. That team then worked with its product manager to resolve it in time, balanced against the product backlog. When a team fell too far behind, it escalated for a dedicated security sprint.</p>
+<p>That put security where the knowledge was, and it made the trade-off against product work explicit. But it had a big weakness: there was no central overview. Every finding lived in some team&apos;s backlog, and nobody could see at a glance how many were open, how old they were, or which team was falling behind.</p>
+<p>Then a dedicated security team got involved, and at first things got worse. Not because of the people, but because it became unclear who triaged findings and who created the issues. The security team assumed the engineering teams did; the teams assumed the security team did. Findings fell between them.</p>
+<p>Two lessons. Adding a security team adds expertise, but it doesn&apos;t automatically add ownership: agree explicitly who triages, who creates the issue and who decides on the deadline. And distributing the work doesn&apos;t mean distributing the overview: someone has to see all findings in one place.</p>
+<p>Bloomreach Content has since gone a step further and opened that overview to customers: a <a href="https://developers.bloomreach.com/about/content-vulnerability-dashboard.html">vulnerability dashboard</a> that shows the reported vulnerabilities across the supported releases, with their severity and the version that fixes them. Next to it there is a <a href="https://xmdocumentation.bloomreach.com/security-issues-list.html">public list of security issues</a>, each with the releases that fixed it. That is a strong signal of confidence. It answers most of a customer&apos;s security questions before they are asked, and it makes it very hard for findings to quietly pile up.</p>
+<p>A few more things make a process like this concrete.</p>
+<ul>
+<li><strong>Deadlines per severity.</strong> The payment card standard PCI DSS, for example, requires <a href="https://www.pcisecuritystandards.org/faqs/1597/">critical patches within one month of release</a>. For actively exploited vulnerabilities, CISA, the US cybersecurity agency, keeps a <a href="https://www.cisa.gov/known-exploited-vulnerabilities">public list</a> and urges every organization to treat it as a priority.</li>
+<li><strong>A way in for outsiders.</strong> A vulnerability disclosure policy and a <code>security.txt</code> file tell researchers where to report what they find, instead of posting it online.</li>
+<li><strong>Watch the age of open findings.</strong> Veracode&apos;s yearly study found that nearly half of applications carry <a href="https://www.veracode.com/wp-content/uploads/2026-State-of-Software-Security-Report.pdf">security debt</a>: findings open for more than a year. Findings that pile up don&apos;t go away. Eventually customers notice them, and they don&apos;t come back.</li>
+</ul>
+<h2>Let customers choose their ring</h2>
+<p>The best balance I found didn&apos;t come from a security discussion. It came from customer complaints.</p>
+<p>On Bloomreach Content and Engagement, some customers complained about open vulnerabilities and wanted fixes faster. Others complained that there were too many changes and wanted more stability. Both were right, and no single release schedule could satisfy both.</p>
+<p>We already deployed in rings: a new release first went to an internal ring, then to successive groups of customers. So we moved the customers who wanted fixes fast to one of the earlier rings, and the customers who wanted stability to the last ring. The trade-off between security and stability became a choice the customer made, instead of one we made for everybody.</p>
+<p>To make that work, you need two things.</p>
+<p><strong>At least three real production rings,</strong> next to the internal one. With only two, every customer is either first or last. With three, the middle ring is the default, and you have room to move customers in both directions.</p>
+<p><strong>A process for moving customers, both ways.</strong> Customers can say whether they want to be earlier, to get fixes fast, or later, to get more stability. And a customer who is hit by an issue in an early ring moves to a later ring automatically. That is fair to the customer, and it keeps the early rings filled with customers who actually accept being early.</p>
+<p>It is the same idea as the update policy above, from the other side. You offer your customers what you want from your own dependencies: fast fixes for those who want them, a stable channel for those who don&apos;t. Microsoft does this with <a href="https://learn.microsoft.com/en-us/windows/deployment/update/waas-quick-start">deployment rings for Windows</a>, and Firefox with an extended support release next to the regular one.</p>
+<h2>What I would do next time</h2>
+<ol>
+<li>Scan every external package, and update by default instead of triaging every alert.</li>
+<li>Merge patch releases automatically after a short cooldown and with green tests; fix actively exploited vulnerabilities immediately; take bigger updates in the normal release process, without falling far behind.</li>
+<li>Make sure every finding has an owner, especially when you add a security team.</li>
+<li>Keep one overview of all open findings, and consider sharing it with your customers.</li>
+<li>Where customers want different things, let them choose their ring, with at least three production rings and a clear way to move between them.</li>
+<li>Invest in tests you trust. They are what makes updating cheap.</li>
+</ol></div>
+  <p class="muted mono" style="margin-top:48px"><a href="/articles/">← all writing</a></p>
+</article>
+</main>
+<footer class="site-footer" id="contact">
+  <a class="email" href="mailto:michael@michaelmetternich.nl">michael@michaelmetternich.nl</a>
+  <a class="icon" href="https://www.linkedin.com/in/michaelmetternich" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+  <a class="icon" href="https://github.com/mjmetter" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  <a href="/cv/">cv.pdf</a>
+  <span class="credit">built with Bloomreach Experience Manager (community edition)</span>
+</footer>
+</div>
+</body>
+</html>
