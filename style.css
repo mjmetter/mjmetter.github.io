@@ -112,6 +112,7 @@ img { max-width: 100%; }
 .article h1 { font-size: 48px; line-height: 1.1; letter-spacing: -0.02em; margin: 12px 0 0; }
 .article .introduction { font-size: 21px; line-height: 1.55; color: var(--text-2); margin: 24px 0 40px; }
 .article .hero-image { width: 100%; height: auto; margin-bottom: 40px; border: 1px solid var(--line); }
+.article .feedback { max-width: 720px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 16px; }
 
 /* not found */
 .notfound { padding: 120px 0; }
