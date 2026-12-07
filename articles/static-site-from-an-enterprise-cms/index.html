@@ -14,10 +14,10 @@
 <meta property="og:url" content="https://michaelmetternich.com/articles/static-site-from-an-enterprise-cms/">
 <meta property="og:site_name" content="Michael Metternich">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://michaelmetternich.com/binaries/content/gallery/website/images.jpeg">
+<meta property="og:image" content="https://michaelmetternich.com/binaries/content/gallery/website/static-site-hero.png">
 <meta property="article:published_time" content="2026-11-30T23:00:00.000Z">
 <meta property="article:author" content="Michael Metternich">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="Michael Metternich" href="https://michaelmetternich.com/feed.xml">
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
@@ -40,7 +40,7 @@
   <p class="period"><time datetime="2026-12-01">1 December 2026</time></p>
   <h1>A static site from an enterprise CMS, built with an AI pair</h1>
   <p class="introduction">This site runs on Bloomreach Experience Manager, a Java CMS built for large organizations, and costs nothing to host. Here is how that works, and what it was like to build it with Claude Code doing most of the typing while I made the decisions.</p>
-  
+  <img class="hero-image" src="/binaries/content/gallery/website/static-site-hero.png" alt="">
   <div class="prose"><h2>Why an enterprise CMS for a two-page site</h2>
 
 <p>For a personal site, Bloomreach Experience Manager is the wrong tool on paper. It is a Java application with Tomcat, a JCR content repository and a database, and it wants a few gigabytes of memory. A static site generator would do the same job with a fraction of the moving parts.</p>
@@ -59,7 +59,7 @@
 
 <p>Nothing on the public side can be attacked through the CMS, because the CMS isn&apos;t there. Hosting costs nothing beyond the domains. The trade-off is that there is no CI: the build needs the running CMS, so I build and deploy from my laptop.</p>
 
-<p>The frontend has no framework and ships no JavaScript. Each page is a few kilobytes of HTML and one stylesheet, with self-hosted IBM Plex fonts, so the site makes no requests to third parties.</p>
+<p>The frontend has no framework, and the only JavaScript is the counter of GoatCounter, a privacy-friendly statistics service that sets no cookies. Each page is a few kilobytes of HTML and one stylesheet, with self-hosted IBM Plex fonts, so apart from that counter the site makes no requests to third parties.</p>
 
 <h2>Two languages, one CMS</h2>
 
