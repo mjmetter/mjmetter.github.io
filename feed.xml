@@ -71,13 +71,6 @@
     <description>When we set up training for AI coding tools, we wrote down best practices. Then I turned them into a Claude Code skill that runs the whole path from problem to pull request, with a human approving the parts that matter. Here is how it works, where it fell short, and why I use it less myself now.</description>
   </item>
   <item>
-    <title>Rolling out AI coding tools to 255 engineers: what I&#39;d do first next time</title>
-    <link>https://michaelmetternich.com/articles/rolling-out-ai-coding-tools/</link>
-    <guid isPermaLink="true">https://michaelmetternich.com/articles/rolling-out-ai-coding-tools/</guid>
-    <pubDate>Tue, 01 Dec 2026 17:00:00 GMT</pubDate>
-    <description>I led the rollout of AI coding tools across an engineering organization of about 255 people, from a pilot to more than 160 active users. It didn&#39;t take off when the tools arrived. It took off when a few engineers changed how they worked and others could see it. Here is how it went, phase by phase, and what I would put in place earlier next time.</description>
-  </item>
-  <item>
     <title>Visual editing for a site that has no server</title>
     <link>https://michaelmetternich.com/articles/visual-editing-without-a-server/</link>
     <guid isPermaLink="true">https://michaelmetternich.com/articles/visual-editing-without-a-server/</guid>
@@ -90,6 +83,13 @@
     <guid isPermaLink="true">https://michaelmetternich.com/articles/static-site-from-an-enterprise-cms/</guid>
     <pubDate>Mon, 30 Nov 2026 23:00:00 GMT</pubDate>
     <description>This site runs on Bloomreach Experience Manager, a Java CMS built for large organizations, and costs nothing to host. Here is how that works, and what it was like to build it with Claude Code doing most of the typing while I made the decisions.</description>
+  </item>
+  <item>
+    <title>Rolling out AI coding tools to 255 engineers: what I&#39;d do first next time</title>
+    <link>https://michaelmetternich.com/articles/rolling-out-ai-coding-tools/</link>
+    <guid isPermaLink="true">https://michaelmetternich.com/articles/rolling-out-ai-coding-tools/</guid>
+    <pubDate>Mon, 30 Nov 2026 23:00:00 GMT</pubDate>
+    <description>I led the rollout of AI coding tools across an engineering organization of about 255 people, from a pilot to more than 160 active users. It didn&#39;t take off when the tools arrived. It took off when a few engineers changed how they worked and others could see it. Here is how it went, phase by phase, and what I would put in place earlier next time.</description>
   </item>
   <item>
     <title>Measuring an AI rollout without counting lines of code</title>
