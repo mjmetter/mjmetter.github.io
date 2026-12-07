@@ -71,7 +71,7 @@
     <description>When we set up training for AI coding tools, we wrote down best practices. Then I turned them into a Claude Code skill that runs the whole path from problem to pull request, with a human approving the parts that matter. Here is how it works, where it fell short, and why I use it less myself now.</description>
   </item>
   <item>
-    <title>Rolling out AI coding tools to a big engineering org</title>
+    <title>Rolling out AI coding tools to 255 engineers: what I&#39;d do first next time</title>
     <link>https://michaelmetternich.com/articles/rolling-out-ai-coding-tools/</link>
     <guid isPermaLink="true">https://michaelmetternich.com/articles/rolling-out-ai-coding-tools/</guid>
     <pubDate>Tue, 01 Dec 2026 17:00:00 GMT</pubDate>

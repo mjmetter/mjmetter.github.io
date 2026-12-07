@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rolling out AI coding tools to a big engineering org · Michael Metternich</title>
+<title>Rolling out AI coding tools to 255 engineers: what I&#39;d do first next time · Michael Metternich</title>
 <meta name="description" content="I led the rollout of AI coding tools across an engineering organization of about 255 people, from a pilot to more than 160 active users. It didn&#39;t take off when the tools arrived. It took off when a few engineers changed how they worked and others could see it. Here is how it went, phase by phase, and what I would put in place earlier next time.">
 <meta name="theme-color" content="#0E1116">
 <link rel="canonical" href="https://michaelmetternich.com/articles/rolling-out-ai-coding-tools/">
 
 <meta property="og:type" content="article">
-<meta property="og:title" content="Rolling out AI coding tools to a big engineering org">
+<meta property="og:title" content="Rolling out AI coding tools to 255 engineers: what I&#39;d do first next time">
 <meta property="og:description" content="I led the rollout of AI coding tools across an engineering organization of about 255 people, from a pilot to more than 160 active users. It didn&#39;t take off when the tools arrived. It took off when a few engineers changed how they worked and others could see it. Here is how it went, phase by phase, and what I would put in place earlier next time.">
 <meta property="og:url" content="https://michaelmetternich.com/articles/rolling-out-ai-coding-tools/">
 <meta property="og:site_name" content="Michael Metternich">
@@ -38,66 +38,52 @@
 
 <article class="article">
   <p class="period"><time datetime="2026-12-01">1 December 2026</time></p>
-  <h1>Rolling out AI coding tools to a big engineering org</h1>
+  <h1>Rolling out AI coding tools to 255 engineers: what I&#39;d do first next time</h1>
   <p class="introduction">I led the rollout of AI coding tools across an engineering organization of about 255 people, from a pilot to more than 160 active users. It didn&#39;t take off when the tools arrived. It took off when a few engineers changed how they worked and others could see it. Here is how it went, phase by phase, and what I would put in place earlier next time.</p>
   
   <div class="prose"><h2>Phase 1: accounts for whoever wanted one</h2>
-
-<p>It started with GitHub Copilot. The CTO and I told the whole engineering organization that accounts were available, and enthusiastic engineers asked for one and tried it on their own work. The results varied a lot from person to person. Some found it useful, many found it a better autocomplete, and few (if any) really changed how they worked.</p>
-
+<p>It started with GitHub Copilot. The CTO and I told the whole engineering organization that accounts were available, and enthusiastic engineers asked for one and tried it on their own work. The results varied a lot from person to person. Some found it useful, many found it a better autocomplete, and few really changed how they worked.</p>
 <h2>Phase 2: a platform nobody knew how to use yet</h2>
-
 <p>When ChatGPT became available for businesses, we bought a dedicated account whose terms kept our data out of model training, and I pushed for people to start using it. I set it up with three environments: one for individual use, a sandbox for engineers working with customer data in customer projects, and a production environment for a few integrations in our products.</p>
-
 <p>Usage stayed well below what we had committed to. The reason was simple: nobody really knew how to use it in their day-to-day work, and as a chat client without access to the code it made too many mistakes to be worth the effort. Having the tool was not the bottleneck.</p>
-
-<p>What came next was infrastructure. The SRE team identified a need to build a gateway that routed model access through one place, for cost and security visibility and for choosing which models to use for what. It made it possible to understand how the models were being used and to set things up properly, and it was ready just as the next phase started.</p>
-
+<p>That turns out to be common. In field experiments with almost 5,000 developers at Microsoft, Accenture and a large manufacturer, <a href="https://mitsloan.mit.edu/ideas-made-to-matter/how-generative-ai-affects-highly-skilled-workers">only about 60% were using the tool after a year</a>, even though all of them had access. The ones who did use it completed about a quarter more tasks, with the biggest gains for junior engineers.</p>
+<p>What came next was infrastructure. The SRE team saw the need for a gateway and built it on <a href="https://www.litellm.ai/">LiteLLM</a>, an open-source AI gateway: one place that routed all model access, with budgets per team, control over which teams and engineers could use which models, and visibility into cost and security. It made it possible to understand how the models were being used and to set things up properly, and it was ready just as the next phase started.</p>
 <h2>Phase 3: take-off, through a few engineers</h2>
-
 <p>It changed when one of our engineering managers started using AI seriously, with the gateway to set it up properly, and we set up an AI chapter: a group across teams to share what worked. From there, code review agents were built in two product groups, independently of each other, and a handful of engineers fundamentally changed their way of working.</p>
-
 <p>That was the turning point, and not because of a tool. Others could now see colleagues they respected getting more done, on the same codebases, with the same constraints.</p>
-
 <h2>Phase 4: spreading it, one pair at a time</h2>
-
 <p>Once it was clear those engineers had become more effective, others wanted in. The approach that worked best was the simplest: a pair programming session between an engineer experienced with AI and someone eager to learn. Not a presentation, not a guide, but real work together. Some picked it up in one session, others needed several. By the end, more than 160 of the 255 engineers were active users.</p>
-
 <p>Settling on tools was harder than expected. Cursor arrived a few months before Claude Code, and by the time Claude Code came along, many engineers had built their habits around Cursor; front-end engineers especially preferred to stay with it. There was no real way to establish which of the two was better for our work, so we supported both. Even retiring the older tools was hard: some engineers were genuinely attached to Copilot.</p>
-
-<h2>Phase 5: the problems, and formalizing</h2>
-
-<p>Spreading fast is also when the problems showed up. Engineers who had changed their way of working now produced far more code than before, and senior engineers got stuck reviewing it, doing little else. At the same time, some authors stopped reviewing their own code, because the tool had written it and it looked right, so the reviewers were the only check. In production, we had issues where a single fix was rolled out to every ring of customers at once, instead of one ring at a time.</p>
-
-<p>So I was asked to formalize the rollout. With the security team I set up training that every engineer had to complete, on the risks and on how access to the tools and data works. I published best practices, and turned the AI chapter from an informal group into a standing part of the organization.</p>
-
-<p>The guardrails from this phase show up in the best thing we built. An agent on Claude Code was triggered by every serious alert: it read the monitoring output, the logs and the infrastructure configuration, and opened a merge request with a proposed fix, ready by the time the engineer on duty looked at it. It could only propose. A human approved every change, anything more than a resource change couldn&apos;t be approved from a phone, and no change could reach more than one ring at once.</p>
-
+<h2>Phase 5: the problems</h2>
+<p>Spreading fast is also when the problems showed up:</p>
+<ul>
+<li>Engineers who had changed their way of working now produced far more code than before, and senior engineers got stuck reviewing it, doing little else. At the same time, some authors stopped reviewing their own code, because the tool had written it and it looked right, so the reviewers were the only check. We were not unusual: across more than 10,000 developers, Faros AI found that teams with high AI adoption <a href="https://www.faros.ai/blog/ai-productivity-paradox-report-2025">merged 98% more pull requests, while the time spent reviewing them rose 91%</a>. I wrote more about what that does to checking in <a href="/articles/when-nobody-verifies-anything/">When nobody verifies anything</a>.</li>
+<li>An AI tool proposed a change that reached every ring of customers in production at once, instead of one ring at a time. Rolling out ring by ring was a rule everybody knew, but it was written down nowhere: not in the pipeline, not in the tooling, not in any instructions the AI could read. Engineers followed it without thinking. The AI couldn&apos;t, because for the AI it didn&apos;t exist.</li>
+</ul>
+<h2>Phase 6: formalizing</h2>
+<p>Because of these problems, I was asked to formalize the rollout. With the security team I set up training that every engineer had to complete, on the risks and on how access to the tools and data works. I published best practices, and turned the AI chapter from an informal group into a standing part of the organization.</p>
+<p>Building on those best practices, we put guardrails in place that made our use of AI mature:</p>
+<ul>
+<li>A technical check that no change could reach more than one production ring at once. The rule from phase 5, now enforced instead of assumed.</li>
+<li>An agent triggered by every serious alert: it read the monitoring output, the logs and the infrastructure configuration, and opened a merge request with a proposed fix, ready by the time the engineer on duty looked at it. It could only propose. A human approved every change, and anything more than a resource change couldn&apos;t be approved from a phone.</li>
+</ul>
 <p>To see what all of this did to delivery, I built a dashboard on outcomes instead of volume, which became <a href="/articles/measuring-an-ai-rollout/">EPI</a>. Measured that way, the picture was mixed: stability improved in most places, deployment frequency stayed flat, and not every team improved.</p>
-
+<p>Looking back, the research describes the same pattern. Google&apos;s DORA research team found <a href="https://dora.dev/research/2025/ai-capabilities-model">seven capabilities that decide whether AI pays off</a>, and three of them are the lessons we learned the hard way: a clear and communicated stance on AI, working in small batches that are easy to roll back, and a good internal platform. In our case: the formalized rules, the ring-by-ring rollout and the gateway.</p>
 <h2>What I&apos;d do first next time</h2>
-
 <p><strong>Formalize before you spread, not after.</strong> The training, the review rules and the ring-by-ring rollout all came after problems made them necessary. They cost little to put in place, and they belong at the start of the phase where tools spread beyond the enthusiasts. Plan for review capacity too: when some engineers produce several times more code, review becomes the bottleneck, and it lands on your most senior people.</p>
-
-<p><strong>Code access before chat.</strong> A chat client that can&apos;t see your code produces answers that sound right and often aren&apos;t. That is obvious in hindsight, but at the time nobody knew it, not even the companies building the models. Today I would start with tools that work in the codebase.</p>
-
+<p><strong>Write down the rules nobody wrote down.</strong> Every organization runs on rules that everyone knows and nobody documented. People follow them; AI tools can&apos;t. Before tools start proposing changes, put the important ones where a tool will hit them: in the pipeline, in the deployment tooling, and in the instructions the tools read.</p>
+<p><strong>Code access before chat, and guardrails before agents.</strong> A chat client that can&apos;t see your code produces answers that sound right and often aren&apos;t. That is obvious in hindsight, but at the time nobody knew it, not even the companies building the models. Today the question has moved on to agents that act on their own. The alert agent worked because of what it was not allowed to do. Tests do the same job for code an agent writes, as I describe in <a href="/articles/when-tests-are-cheap/">When tests are cheap, measure what they catch</a>.</p>
 <p><strong>Expect to support more than one tool.</strong> Once engineers have built their workflow around a tool, moving them to another is a negotiation, and a fair one, and while the tools change this fast there is no reliable way to pick a winner. Budget for supporting two, and be firm only about retiring the ones nobody should still be using.</p>
-
-<p><strong>One governance rail before scale.</strong> The gateway covered what went through it. Other tools and product integrations reached the models through their own channels, so cost and usage were split across several sources by the way the rollout was built, and I ended up building a dashboard to combine them. Next time, everything goes through one rail from the first day, or at least reports into one.</p>
-
-<p><strong>Visibility from day one, especially when cost isn&apos;t the constraint.</strong> When speed matters more than spend, it is tempting to postpone the cost reporting. That is exactly when to build it. Whenever I&apos;m told not to worry about something, that is where I build in visibility first.</p>
-
-<p><strong>Agree on expectations and on how you&apos;ll judge it, before the numbers come in.</strong> AI tools make some work much faster and some slower, at least at first. When expected delivery runs ahead of that, engineers and managers both end up frustrated. Agreeing up front on what should change, and which outcome metrics count, keeps the discussion on the work instead of on whichever number looks best.</p>
-
+<p><strong>One governance rail before scale.</strong> The gateway covered what went through it. Other tools and product integrations reached the models through their own channels, so cost and usage were split across several sources by the way the rollout was built, and I ended up building a dashboard to combine them. Next time, everything goes through one rail from the first day, or at least reports into one. Whenever I&apos;m told not to worry about cost, that is where I build in visibility first.</p>
+<p><strong>Agree on expectations and on how you&apos;ll judge it, before the numbers come in.</strong> AI tools make some work much faster and some slower, at least at first. And people are bad at judging which: in a controlled experiment by METR, experienced developers were <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">19% slower with AI while believing they were 20% faster</a>. So don&apos;t ask how it feels. Agree up front on what should change and which outcome metrics count, so the discussion stays on the work instead of on whichever number looks best.</p>
 <h2>If you&apos;re about to do this</h2>
-
 <ol>
- <li>Give access to whoever wants it, and watch who gets results.</li>
- <li>Find the engineers who change how they work, give them a chapter, and make their results visible.</li>
- <li>Spread it by pairing an experienced engineer with an eager one on real work.</li>
- <li>Before it spreads: mandatory training on the risks, a rule that authors review what the AI wrote before anyone else does, review capacity for your seniors, and changes rolled out one ring at a time.</li>
- <li>Tools that work in the codebase (expect two), behind one gateway, with cost and usage reporting from day one.</li>
- <li>Agree with the managers on the outcome metrics, and on what &quot;working&quot; means, before you start.</li>
+<li>Give access to whoever wants it, under terms that keep your code and data out of model training, and watch who gets results.</li>
+<li>Find the engineers who change how they work, give them a chapter, and make their results visible.</li>
+<li>Spread it by pairing an experienced engineer with an eager one on real work.</li>
+<li>Before it spreads: mandatory training on the risks, a rule that authors review what the AI wrote before anyone else does, review capacity for your seniors, and the unwritten rules written down where tools can read them.</li>
+<li>Tools that work in the codebase (expect two), behind one gateway, with cost and usage reporting from day one.</li>
+<li>Agree with the managers on the outcome metrics, and on what &quot;working&quot; means, before you start.</li>
 </ol></div>
   <p class="feedback">Questions or feedback? Email me at <a href="mailto:michael@michaelmetternich.nl">michael@michaelmetternich.nl</a> or find me on <a href="https://www.linkedin.com/in/michaelmetternich">LinkedIn</a>.</p>
   <p class="muted mono" style="margin-top:48px"><a href="/articles/">← all writing</a></p>
