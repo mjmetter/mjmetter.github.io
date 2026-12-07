@@ -6,7 +6,21 @@
   <atom:link href="https://michaelmetternich.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Engineering leader for platforms, infrastructure and what they cost to run</description>
   <language>en</language>
-  <lastBuildDate>Sat, 05 Dec 2026 23:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 06 Dec 2026 23:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Who watches the tests?</title>
+    <link>https://michaelmetternich.com/articles/who-watches-the-tests/</link>
+    <guid isPermaLink="true">https://michaelmetternich.com/articles/who-watches-the-tests/</guid>
+    <pubDate>Sun, 06 Dec 2026 23:00:00 GMT</pubDate>
+    <description>More tests only help if they stay fast, and if someone checks whether they catch anything across all teams. How I kept feedback fast, how I would organize QA next time, and where I should have pushed harder.</description>
+  </item>
+  <item>
+    <title>When tests are cheap, measure what they catch</title>
+    <link>https://michaelmetternich.com/articles/when-tests-are-cheap/</link>
+    <guid isPermaLink="true">https://michaelmetternich.com/articles/when-tests-are-cheap/</guid>
+    <pubDate>Sun, 06 Dec 2026 23:00:00 GMT</pubDate>
+    <description>AI made writing tests almost free. That removes the oldest excuse for not testing, and creates a new risk: a growing pile of tests that check very little. Here is what I did, what I would do differently, and what the research says.</description>
+  </item>
   <item>
     <title>Keeping up with vulnerabilities</title>
     <link>https://michaelmetternich.com/articles/keeping-up-with-vulnerabilities/</link>

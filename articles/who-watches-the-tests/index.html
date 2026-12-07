@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who watches the tests? · Michael Metternich</title>
+<meta name="description" content="More tests only help if they stay fast, and if someone checks whether they catch anything across all teams. How I kept feedback fast, how I would organize QA next time, and where I should have pushed harder.">
+<meta name="theme-color" content="#0E1116">
+<link rel="canonical" href="https://michaelmetternich.com/articles/who-watches-the-tests/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Who watches the tests?">
+<meta property="og:description" content="More tests only help if they stay fast, and if someone checks whether they catch anything across all teams. How I kept feedback fast, how I would organize QA next time, and where I should have pushed harder.">
+<meta property="og:url" content="https://michaelmetternich.com/articles/who-watches-the-tests/">
+<meta property="og:site_name" content="Michael Metternich">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://michaelmetternich.com/binaries/content/gallery/website/images.jpeg">
+<meta property="article:published_time" content="2026-12-06T23:00:00.000Z">
+<meta property="article:author" content="Michael Metternich">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="Michael Metternich" href="https://michaelmetternich.com/feed.xml">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script>window.goatcounter = { path: (p) => location.host + p };</script>
+<script data-goatcounter="https://michaelmetternich.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="site-header">
+  <a class="home" href="/">Michael Metternich</a>
+  <nav aria-label="Main"><a href="/experience/">experience</a>
+    <a href="/articles/">writing</a>
+    <a href="/#contact">contact</a>
+    <a class="cv" href="/cv/">cv.pdf</a>
+    <a class="lang" href="https://michaelmetternich.nl/" hreflang="nl" lang="nl">nederlands</a></nav>
+</header>
+<main>
+
+<article class="article">
+  <p class="period"><time datetime="2026-12-07">7 December 2026</time></p>
+  <h1>Who watches the tests?</h1>
+  <p class="introduction">More tests only help if they stay fast, and if someone checks whether they catch anything across all teams. How I kept feedback fast, how I would organize QA next time, and where I should have pushed harder.</p>
+  
+  <div class="prose"><p>In <a href="/articles/when-tests-are-cheap/">When tests are cheap, measure what they catch</a> I argued that now that AI writes tests almost for free, the question is no longer whether you have enough tests, but whether they catch anything. That raises two practical problems. A test suite that grows quickly also gets slow and expensive. And somebody has to see, across all teams, whether the tests are actually any good.</p>
+<h2>Keep the feedback fast</h2>
+<p>More tests are only an improvement if they stay fast. When I started at the Rabobank, two teams worked on similar parts of the website. One had a setup where everything had to be tested locally before you were allowed to commit. The full suite took more than two hours. Nobody wanted to wait two hours for a small change, so nobody made small changes: people saved up their work and committed huge changes, which were harder to review and more likely to break. The other team had split its tests into independent parts. Feedback came almost immediately, and their changes stayed small.</p>
+<p>When setting up CI/CD in my own teams, I always worked with two runs. One on every merge request, which had to give feedback within 10 minutes. One every night, which ran everything and only had to be finished before the first engineers started in the morning.</p>
+<p>The 10 minutes is not my invention. Martin Fowler&apos;s description of continuous integration puts the <a href="https://martinfowler.com/articles/continuousIntegration.html">commit build at ten minutes or less</a>, with slower tests in later stages. Some teams go further: Honeycomb found that <a href="https://www.honeycomb.io/blog/most-important-developer-productivity-metric">below six or seven minutes</a>, engineers don&apos;t switch to other work while they wait.</p>
+<p>The best teams I worked with had an engineer responsible for the nightly build, rotating weekly. A red nightly build that nobody owns stays red, and people get used to it. And when the merge request run crept past 10 minutes, those teams complained until they blocked time to make it fast again. That works when the team that feels the pain also owns the fix. For a shared pipeline that nobody owns, someone has to watch the build time on everyone&apos;s behalf. More on who below.</p>
+<p>Two more things to watch as the number of tests grows. Flaky tests, which sometimes fail without a reason: at Google, <a href="https://testing.googleblog.com/2017/04/where-do-our-flaky-tests-come-from.html">14% of large tests were flaky against 0.5% of small ones</a>. And cost: Meta <a href="https://engineering.fb.com/2018/11/21/developer-tools/predictive-test-selection/">halved its testing infrastructure cost</a> by predicting which tests could fail for a given change, and only running those first.</p>
+<h2>Who owns quality</h2>
+<p>Every team chose its own testing practices, and I think that is mostly right. Google deliberately avoids company-wide coverage mandates and lets teams set their own targets. What I would standardize is the outcome, not the practice: new code is tested, the tests catch bugs, feedback is fast. How a team gets there is up to the team.</p>
+<p>But someone has to see whether that outcome is reached across teams. Here is the setup I would choose now.</p>
+<ul>
+<li><strong>A QA engineer in every team,</strong> who knows the product and writes the end-to-end tests alongside the engineers building the functionality.</li>
+<li><strong>Engineers own the unit tests,</strong> QA owns the end-to-end tests, and the integration tests in between are shared. I never liked QA engineers who didn&apos;t know what the unit tests covered, or engineers who didn&apos;t know what the end-to-end tests did. The shared layer forces them to talk.</li>
+<li><strong>One QA in the platform team with the overview across all teams.</strong> More on that role below.</li>
+</ul>
+<p>A common view is that teams test their own work best, so a separate QA role isn&apos;t needed. That is true for the tests. But nobody inside a team has the overview across teams. Microsoft dropped its dedicated test role around 2014 and moved testing to engineers; accounts from inside describe it as <a href="https://newsletter.pragmaticengineer.com/p/how-microsoft-does-quality-assurance">uneven, with dedicated testing coming back in places</a>. I saw the same pattern with security findings in <a href="/articles/keeping-up-with-vulnerabilities/">Keeping up with vulnerabilities</a>: distributing the work doesn&apos;t mean distributing the overview.</p>
+<h2>The QA with the overview</h2>
+<p>The platform QA starts with the same job as every other QA: writing automated end-to-end tests alongside the platform engineers while they build. But platform teams build far fewer features than feature teams. That leaves room for three more responsibilities:</p>
+<ul>
+<li><strong>The health of the main branch.</strong> Does it build, is the nightly run green, and which merges broke it?</li>
+<li><strong>The quality numbers during the cycle,</strong> not only at the end: coverage of new code, how many bugs the tests catch, flaky tests and build times. The QA brings them to the review with Product at the end of every cycle.</li>
+<li><strong>Coaching the QA engineers in the feature teams.</strong></li>
+</ul>
+<p>Why in the platform team? Because platform changes reach everyone. Think of moving the configuration of the whole product from XML files to YAML. A change like that touches every team, so fundamentally that nobody can foresee the exact impact on each of them. The QA who tests those changes already needs to understand how every team uses the platform. That is the overview.</p>
+<p>The role also needs a way to escalate. If one team keeps breaking the main build every time it merges, that is not something a QA should have to fix through persuasion. It goes to the director. The director doesn&apos;t need to read the test reports personally; the director needs to act when the person who does says a team keeps breaking things.</p>
+<p>I never had someone in this role. I saw the need, and I should have made the case for it more strongly. The profile I would look for: a developer who moved to QA. Someone who writes automated tests with the skill of an engineer, and whom engineers take seriously because of it.</p>
+<h2>If you lead an engineering organization</h2>
+<ol>
+<li>Give feedback on every merge request within 10 minutes, and run the full suite nightly.</li>
+<li>Give the nightly build an owner, rotating weekly, in every team.</li>
+<li>Watch flaky tests and test cost as the suite grows.</li>
+<li>Standardize the outcome, not the practice: new code is tested, tests catch bugs, feedback is fast.</li>
+<li>Put a QA engineer in every team: engineers own unit tests, QA end-to-end, and the integration tests are shared.</li>
+<li>Give one QA in the platform team the overview across all teams, with a way to escalate to you, and act when they do.</li>
+</ol></div>
+  <p class="feedback">Questions or feedback? Email me at <a href="mailto:michael@michaelmetternich.nl">michael@michaelmetternich.nl</a> or find me on <a href="https://www.linkedin.com/in/michaelmetternich">LinkedIn</a>.</p>
+  <p class="muted mono" style="margin-top:48px"><a href="/articles/">← all writing</a></p>
+</article>
+</main>
+<footer class="site-footer" id="contact">
+  <a class="email" href="mailto:michael@michaelmetternich.nl">michael@michaelmetternich.nl</a>
+  <a class="icon" href="https://www.linkedin.com/in/michaelmetternich" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+  <a class="icon" href="https://github.com/mjmetter" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  <a href="/cv/">cv.pdf</a>
+  <span class="credit">built with Bloomreach Experience Manager (community edition)</span>
+</footer>
+</div>
+</body>
+</html>
