@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Measuring an AI rollout without counting lines of code · Michael Metternich</title>
-<meta name="description" content="When 255 engineers got AI coding tools, the first question was whether it was working. The easy answers (more commits, more lines, more merge requests) are exactly the ones AI inflates for free. This is the index I built to answer it with outcomes instead, what I learned building it, and how to start using it on your own teams.">
+<meta name="description" content="During an AI rollout, the first question is whether it is working. The easy answers (more commits, more lines, more merge requests) are exactly the ones AI inflates for free. This is the index I built to answer it with outcomes instead, and what building it taught me about which numbers deserve a target and which only deserve a look.">
 <meta name="theme-color" content="#0E1116">
 <link rel="canonical" href="https://michaelmetternich.com/articles/measuring-an-ai-rollout/">
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="Measuring an AI rollout without counting lines of code">
-<meta property="og:description" content="When 255 engineers got AI coding tools, the first question was whether it was working. The easy answers (more commits, more lines, more merge requests) are exactly the ones AI inflates for free. This is the index I built to answer it with outcomes instead, what I learned building it, and how to start using it on your own teams.">
+<meta property="og:description" content="During an AI rollout, the first question is whether it is working. The easy answers (more commits, more lines, more merge requests) are exactly the ones AI inflates for free. This is the index I built to answer it with outcomes instead, and what building it taught me about which numbers deserve a target and which only deserve a look.">
 <meta property="og:url" content="https://michaelmetternich.com/articles/measuring-an-ai-rollout/">
 <meta property="og:site_name" content="Michael Metternich">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://michaelmetternich.com/binaries/content/gallery/website/images.jpeg">
+<meta property="og:image" content="https://michaelmetternich.com/binaries/content/gallery/website/epi-banded-vs-context.png">
 <meta property="article:published_time" content="2026-11-29T23:00:00.000Z">
 <meta property="article:author" content="Michael Metternich">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="Michael Metternich" href="https://michaelmetternich.com/feed.xml">
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
@@ -39,61 +39,54 @@
 <article class="article">
   <p class="period"><time datetime="2026-11-30">30 November 2026</time></p>
   <h1>Measuring an AI rollout without counting lines of code</h1>
-  <p class="introduction">When 255 engineers got AI coding tools, the first question was whether it was working. The easy answers (more commits, more lines, more merge requests) are exactly the ones AI inflates for free. This is the index I built to answer it with outcomes instead, what I learned building it, and how to start using it on your own teams.</p>
-  
+  <p class="introduction">During an AI rollout, the first question is whether it is working. The easy answers (more commits, more lines, more merge requests) are exactly the ones AI inflates for free. This is the index I built to answer it with outcomes instead, and what building it taught me about which numbers deserve a target and which only deserve a look.</p>
+  <img class="hero-image" src="/binaries/content/gallery/website/epi-banded-vs-context.png" alt="">
   <div class="prose"><h2>The question</h2>
-
-<p>I led the rollout of AI coding tools across Bloomreach&apos;s engineering organization: about 255 engineers in four product groups, from a pilot to more than 160 engineers actively using the tools. Licences and API usage cost real money, and the question from leadership was fair: is this making us better?</p>
-
-<p>The tempting way to answer is to count things. Commits per engineer, lines changed, merge requests merged. Those numbers are easy to collect, they go up and to the right, and since AI tools arrived they say almost nothing. An assistant that writes a hundred lines where twenty would do makes every volume metric look great. So does a habit of small commits, or a refactor. Volume is capacity, not productivity.</p>
-
-<p>What I wanted to know was whether teams shipped more often, whether what they shipped broke less, and whether they recovered faster when it did. Those are the DORA metrics, and there was no consistent way to see them across four product groups with different pipelines, issue trackers and incident tools. So I built one: the Engineering Productivity Index, EPI.</p>
-
+<p>I led the <a href="/articles/rolling-out-ai-coding-tools/">rollout of AI coding tools</a> across Bloomreach&apos;s engineering organization: about 255 engineers in four product groups, from a pilot to more than 160 engineers actively using the tools. Licences and API usage cost real money, and the question from leadership was fair: is this making us better?</p>
+<p>The tempting way to answer is to count things. Commits per engineer, lines changed, merge requests merged. Those numbers are easy to collect, they go up and to the right, and since AI tools arrived they say almost nothing. An assistant that writes a hundred lines where twenty would do makes every volume metric look great. Vendor data shows the pattern at scale: <a href="https://www.faros.ai/blog/ai-productivity-paradox-report-2025">Faros AI</a> found 98% more pull requests and 154% bigger ones in teams with high AI adoption, while company-level delivery metrics stayed flat. Volume is capacity, not productivity.</p>
+<p>What I wanted to know was whether teams shipped more often, whether what they shipped broke less, and whether they recovered faster when it did. Those are the questions behind the DORA metrics, and there was no consistent way to see them across four product groups with different pipelines, issue trackers and incident tools. So I built one: the Engineering Productivity Index, EPI.</p>
 <h2>What it measures</h2>
-
-<p>EPI reports each metric on its own, with a band (Concerning, Acceptable, Happy, Elite) and a 13-month trend, so you always see the same month last year.</p>
-
-<ul><li><strong>Delivery (DORA):</strong> deployment frequency, lead time from commit to production, change failure rate, and time to restore after a serious incident.</li><li><strong>Quality:</strong> rework rate (bug fixes as a share of feature and fix commits) and defects reported after a release.</li><li><strong>Team health:</strong> bus factor (how many people cover 80% of the commits) and knowledge distribution (how much of the code more than one person touches).</li><li><strong>AI, as its own lens:</strong> adoption (AI co-authored commits and merge requests, editor analytics), readiness (are repositories set up so AI tools can work well in them: tests, ticket references, a README or CLAUDE.md, CI) and spend per month.</li><li><strong>Volume, as context only:</strong> merge requests, commits and lines per engineer are shown, but never banded or scored. They explain movements after a reorg or a tooling change; they are not a target.</li></ul>
-
+<p>EPI reports each metric on its own, with a 13-month trend so you always see the same month last year. Outcome metrics also get a band (Concerning, Acceptable, Happy, Elite). Those bands are EPI&apos;s own, calibrated for monthly data; they are not DORA&apos;s old performance clusters, which DORA itself <a href="https://dora.dev/guides/dora-metrics/history/">replaced with team archetypes in 2025</a>.</p>
+<ul>
+<li><strong>Delivery (DORA), banded:</strong> deployment frequency, lead time from commit to production, change failure rate, and time to restore after a serious incident, reported as the median with the longest restore of the month next to it.</li>
+<li><strong>Quality, banded:</strong> defects reported after a release.</li>
+<li><strong>Team health, banded:</strong> bus factor (how many people cover 80% of the commits) and knowledge distribution (how much of the code more than one person touches).</li>
+<li><strong>AI, as its own lens:</strong> adoption (AI co-authored commits and merge requests, editor analytics), readiness (are repositories set up so AI tools can work well in them: tests, ticket references, a README or CLAUDE.md, CI) and spend per month.</li>
+<li><strong>Context, never banded:</strong> merge requests, commits and lines per engineer; the commit mix (how many commits are features, fixes or tests, and the share of bug fixes); and how much of a planned cycle was delivered. They explain movements in the outcomes; they are not targets.</li>
+</ul>
+<p>DORA now <a href="https://cd.foundation/blog/2025/10/16/dora-5-metrics/">describes delivery with five metrics</a> in two groups: throughput (lead time, deployment frequency, recovery time) and instability (change failure rate, deployment rework rate). EPI measures four of them. Its time to restore counts every serious incident, which is broader than DORA&apos;s recovery time after a failed deployment. Deployment rework rate, the share of deployments that are unplanned fixes, it doesn&apos;t measure yet.</p>
 <p>The DORA metrics come from real events where possible: deployments from GitLab&apos;s deployments API or from a one-line call in any CI pipeline, incidents from GitLab or an incident export. What can&apos;t be measured yet can be entered by hand, and the dashboard marks it as manual.</p>
-
 <h2>How it works</h2>
-
-<p>EPI is a small Python package with no server and no database. Collectors run monthly (a scheduled CI job is enough) and write plain JSON and YAML files per product into a git repository. A scoring step turns those into per-metric bands, and a report generator renders a static HTML dashboard: an overview of all products, a page per product and a page per repository. Every page has a chat panel that gets that page&apos;s numbers as context, so a manager can ask &quot;why did lead time go up last month?&quot; without exporting anything.</p>
-
+<p>EPI is a small Python package with no server and no database. Collectors run monthly (a scheduled CI job is enough) and write plain JSON and YAML files per product into a git repository. A scoring step turns those into per-metric bands, and a report generator renders a static HTML dashboard: an overview of all products, a page per product and a page per repository.</p>
+<p>Every page has a chat panel, so a manager can ask &quot;why did lead time go up last month?&quot; next to the charts. That convenience has a cost worth stating: with every question, the panel sends the page&apos;s numbers to the LLM provider you configure. Use an account whose terms keep that data out of model training, and don&apos;t publish a report with a real key in it where people outside the team can open it. Contributor names never go along unless you explicitly turn them on.</p>
 <p>Keeping the data as files in git was deliberate. Every number has a history, a reviewer can see exactly what changed, and nothing depends on a vendor&apos;s dashboard staying around.</p>
-
+<h2>What it showed, and what it can&apos;t</h2>
+<p>Measured on outcomes, the picture was mixed: stability improved in most places, deployment frequency stayed flat, and not every team improved. That is less exciting than a chart of commits going up, and more useful. It is also roughly what <a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report">DORA&apos;s research</a> finds across the industry: in its 2024 survey, more AI adoption went with slightly lower throughput and lower stability; in 2025 throughput had turned positive, while instability was still up.</p>
+<p>What EPI can&apos;t do is tell you that AI caused any of it. A dashboard of outcomes shows what moved. Reorgs, a new pipeline or a quiet quarter move the same lines. Why they moved is a conversation with the team.</p>
 <h2>What I learned</h2>
-
-<p><strong>One number is one number too many.</strong> The first version had a composite score: 0 to 100 per product, built from weighted components, designed for a board-facing report. Teams experienced it as a grade, and a grade invites argument about the weights instead of conversation about the work. I removed it. Each metric now stands on its own, because one number hides exactly the trade-offs between speed, quality and sustainability that you want a team to talk about.</p>
-
-<p><strong>Don&apos;t put a band on a count.</strong> Merge requests per engineer and features shipped still had bands, so a team could be &quot;Elite&quot; at volume. Once AI tools made output cheap, that turned a count into a target. Volume is now reported without bands, as context next to the outcomes. The pull toward counting output is strong, especially when spend on AI tools has to be justified. I think it is the wrong instrument, and the &quot;Recommended use&quot; section in the repository is that view written down.</p>
-
+<p><strong>One number is one number too many.</strong> The first version had a composite score: 0 to 100 per product, built from weighted components, designed for a board-facing report. Teams experienced it as a grade, and a grade invites argument about the weights instead of conversation about the work. I removed it. Each metric now stands on its own, because one number hides exactly the trade-offs between speed, quality and sustainability that you want a team to talk about. The <a href="https://queue.acm.org/detail.cfm?id=3454124">SPACE framework</a> makes the same point more formally: productivity is a set of metrics in tension, not a single figure.</p>
+<p><strong>Band outcomes, show the rest.</strong> &quot;When a measure becomes a target, it ceases to be a good measure&quot; (Goodhart&apos;s law), and a band turns a measure into a target. I learned that one metric at a time. Merge requests per engineer had a band, so a team could be &quot;Elite&quot; at volume. Planning accuracy had one too, which rewards teams that <a href="/articles/kpis-that-dont-fight-each-other/">commit to less</a>. Commit intentionality scored how many commits were deliberate feature, fix or test work, judged from the commit messages, and AI tools write tidy commit messages for free. All of them are still on the dashboard, with their trends, and none of them has a band any more. The rule I ended up with: if a number is easy to inflate, or turns into a target the moment it gets a colour, it is context. This is also where I part ways with <a href="https://getdx.com/research/measuring-developer-productivity-with-the-dx-core-4/">DX Core 4</a>, which uses diffs per engineer as its speed measure. Per team rather than per person is better, but with AI writing the diffs, a count of diffs is the first number to inflate.</p>
+<p><strong>Use the median for anything with a long tail.</strong> Time to restore started as an average. Most incidents are fixed quickly and a few take a day, so one bad incident decided the month&apos;s band. EPI now reports the median, with the longest restore next to it so the worst case doesn&apos;t disappear. Restores of half an hour, under an hour, about an hour, an hour and a half and twenty hours average almost five hours; the median is just over one.</p>
 <p><strong>Measure teams, not people.</strong> Per-person commit counts are off by default. &quot;Per engineer&quot; charts are team totals divided by headcount, a rate, not a personal score. The moment a dashboard can rank individuals, it will be used to, and the team stops trusting it.</p>
-
+<p><strong>System data shows what moved; people tell you why.</strong> EPI has no survey, and that is a gap. SPACE and DX both pair system data with a short developer survey, and for good reason. But surveys alone mislead too: in <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">METR&apos;s study</a>, experienced developers were 19% slower with AI tools while believing they were 20% faster. You need both: the dashboard to see what changed, and a few questions to the team about friction, ease of delivery and confidence in releases to understand it.</p>
 <p><strong>Introduce it with the managers, as their tool.</strong> Metrics work when a team owns them to find its own bottlenecks, and fail when they arrive as an evaluation. If a metric becomes a target, it gets gamed, and AI makes gaming volume metrics effortless.</p>
-
 <h2>Built with Claude Code</h2>
-
-<p>I don&apos;t write production code in my day job anymore, but I built EPI myself, with Claude Code as a pair programmer: the collectors, the scoring, the dashboard and the tests. It was also a useful way to feel what the engineers in the rollout were going through, including where the tools help and where they confidently produce something plausible and wrong.</p>
-
+<p>I hadn&apos;t written production code in years, but I built EPI myself, with Claude Code as a pair programmer: the collectors, the scoring, the dashboard and the tests. It was also a useful way to feel what the engineers in the rollout were going through, including where the tools help and where they confidently produce something plausible and wrong.</p>
 <h2>Get started</h2>
-
 <p>EPI is open source under the MIT licence: <a href="https://github.com/mjmetter/EPI">github.com/mjmetter/EPI</a>. It was extracted from internal work at Bloomreach and published with permission.</p>
-
 <p>You can see the dashboard on synthetic example data in five minutes, without connecting anything:</p>
-
 <pre><code>git clone https://github.com/mjmetter/EPI.git &amp;&amp; cd EPI
 make setup &amp;&amp; source .venv/bin/activate
 generate-productivity-report --base-dir examples --output-dir reports
-open reports/productivity.html</code></pre>
-
+open reports/productivity.html
+</code></pre>
 <p>Then point it at one team. Copy <code>repos.yaml.example</code> to <code>repos.yaml</code>, list that team&apos;s repositories, set a GitLab token (Jira or Linear optional), and run the collectors for the last few months. Add <code>record-dora-event</code> to the team&apos;s deploy job so deployment frequency, lead time and change failure rate come from real events from then on.</p>
-
-<p>How I would roll it out again:</p>
-
-<ol><li><strong>Start with the four DORA metrics and nothing else.</strong> Add quality, health and AI metrics when the team asks for them.</li><li><strong>Review it monthly with the team, not about the team.</strong> The trend starts the conversation; the band is not a verdict.</li><li><strong>Involve your works council or employee representation before you start.</strong> Engineering metrics are about people&apos;s work; agree up front on what is measured, and what isn&apos;t.</li></ol>
-
+<p>How I will roll it out next time:</p>
+<ol>
+<li><strong>Start with the DORA delivery metrics and nothing else.</strong> Deployment frequency, lead time, change failure rate and time to restore. Add quality, health and AI metrics when the team asks for them.</li>
+<li><strong>Review it monthly with the team, not about the team.</strong> The trend starts the conversation; the band is not a verdict. Ask the team a few questions alongside it.</li>
+<li><strong>Involve your works council or employee representation before you start.</strong> Engineering metrics are about people&apos;s work, and in the Netherlands a system that can monitor performance needs the works council&apos;s consent. Agree up front on what is measured, and what isn&apos;t.</li>
+</ol>
 <p>If you&apos;re rolling out AI tools and someone asks whether it&apos;s working, you&apos;ll want an answer that isn&apos;t a line count. Run the example tonight, try it on one team next month, and open an issue or a pull request if something doesn&apos;t fit how you work. I&apos;d like to hear how it goes.</p></div>
   <p class="feedback">Questions or feedback? Email me at <a href="mailto:michael@michaelmetternich.nl">michael@michaelmetternich.nl</a> or find me on <a href="https://www.linkedin.com/in/michaelmetternich">LinkedIn</a>.</p>
   <p class="muted mono" style="margin-top:48px"><a href="/articles/">← all writing</a></p>

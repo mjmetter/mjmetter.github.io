@@ -96,7 +96,7 @@
     <link>https://michaelmetternich.com/articles/measuring-an-ai-rollout/</link>
     <guid isPermaLink="true">https://michaelmetternich.com/articles/measuring-an-ai-rollout/</guid>
     <pubDate>Sun, 29 Nov 2026 23:00:00 GMT</pubDate>
-    <description>When 255 engineers got AI coding tools, the first question was whether it was working. The easy answers (more commits, more lines, more merge requests) are exactly the ones AI inflates for free. This is the index I built to answer it with outcomes instead, what I learned building it, and how to start using it on your own teams.</description>
+    <description>During an AI rollout, the first question is whether it is working. The easy answers (more commits, more lines, more merge requests) are exactly the ones AI inflates for free. This is the index I built to answer it with outcomes instead, and what building it taught me about which numbers deserve a target and which only deserve a look.</description>
   </item>
 </channel>
 </rss>
