@@ -6,7 +6,14 @@
   <atom:link href="https://michaelmetternich.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Engineering leader for platforms, infrastructure and what they cost to run</description>
   <language>en</language>
-  <lastBuildDate>Sun, 06 Dec 2026 23:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 09 Dec 2026 23:00:00 GMT</lastBuildDate>
+  <item>
+    <title>From public repo to open source project</title>
+    <link>https://michaelmetternich.com/articles/from-public-repo-to-open-source-project/</link>
+    <guid isPermaLink="true">https://michaelmetternich.com/articles/from-public-repo-to-open-source-project/</guid>
+    <pubDate>Wed, 09 Dec 2026 23:00:00 GMT</pubDate>
+    <description>EPI was on GitHub, but only in the sense that anyone could read it. Nobody could safely report a security problem, contributors would have signed away more rights than they got back, and nothing stopped me from pushing a broken main. Here is what I changed in one morning to make it a project other people can work on, the gaps that writing this article exposed, and the checklist I&#39;ll use for the next one.</description>
+  </item>
   <item>
     <title>Who watches the tests?</title>
     <link>https://michaelmetternich.com/articles/who-watches-the-tests/</link>

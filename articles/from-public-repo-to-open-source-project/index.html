@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From public repo to open source project · Michael Metternich</title>
+<meta name="description" content="EPI was on GitHub, but only in the sense that anyone could read it. Nobody could safely report a security problem, contributors would have signed away more rights than they got back, and nothing stopped me from pushing a broken main. Here is what I changed in one morning to make it a project other people can work on, the gaps that writing this article exposed, and the checklist I&#39;ll use for the next one.">
+<meta name="theme-color" content="#0E1116">
+<link rel="canonical" href="https://michaelmetternich.com/articles/from-public-repo-to-open-source-project/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="From public repo to open source project">
+<meta property="og:description" content="EPI was on GitHub, but only in the sense that anyone could read it. Nobody could safely report a security problem, contributors would have signed away more rights than they got back, and nothing stopped me from pushing a broken main. Here is what I changed in one morning to make it a project other people can work on, the gaps that writing this article exposed, and the checklist I&#39;ll use for the next one.">
+<meta property="og:url" content="https://michaelmetternich.com/articles/from-public-repo-to-open-source-project/">
+<meta property="og:site_name" content="Michael Metternich">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://michaelmetternich.com/binaries/content/gallery/website/epi-open-source-hero.png">
+<meta property="article:published_time" content="2026-12-09T23:00:00.000Z">
+<meta property="article:author" content="Michael Metternich">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Michael Metternich" href="https://michaelmetternich.com/feed.xml">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script>window.goatcounter = { path: (p) => location.host + p };</script>
+<script data-goatcounter="https://michaelmetternich.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="site-header">
+  <a class="home" href="/">Michael Metternich</a>
+  <nav aria-label="Main"><a href="/experience/">experience</a>
+    <a href="/articles/">writing</a>
+    <a href="/#contact">contact</a>
+    <a class="cv" href="/cv/">cv.pdf</a>
+    <a class="lang" href="https://michaelmetternich.nl/" hreflang="nl" lang="nl">nederlands</a></nav>
+</header>
+<main>
+
+<article class="article">
+  <p class="period"><time datetime="2026-12-10">10 December 2026</time></p>
+  <h1>From public repo to open source project</h1>
+  <p class="introduction">EPI was on GitHub, but only in the sense that anyone could read it. Nobody could safely report a security problem, contributors would have signed away more rights than they got back, and nothing stopped me from pushing a broken main. Here is what I changed in one morning to make it a project other people can work on, the gaps that writing this article exposed, and the checklist I&#39;ll use for the next one.</p>
+  <img class="hero-image" src="/binaries/content/gallery/website/epi-open-source-hero.png" alt="">
+  <div class="prose"><h2>Public is not the same as open</h2>
+<p>When I published <a href="https://github.com/mjmetter/EPI">EPI</a>, the index I wrote about in <a href="/articles/measuring-an-ai-rollout/">Measuring an AI rollout without counting lines of code</a>, it had a licence, a README and tests. That made it readable. It didn&apos;t make it a project someone else could contribute to. A stranger who found a security hole had nowhere private to report it. Someone who wanted to help didn&apos;t know where to start. And the only thing protecting <code>main</code> was me being careful.</p>
+<p>GitHub has a community profile for each repository that lists what it expects: a README, a licence, a code of conduct, contributing guidelines, issue and pull request templates. EPI now scores 100% on it. But that list is the visible half. Most of what matters is in the settings, which don&apos;t show up in the file list at all.</p>
+<p>I did all of this with Claude. It wrote the files, changed the repository settings, opened the pull requests and drafted the issues. I decided what went in and did the things it couldn&apos;t reach, like creating the mailbox for reports at my mail provider.</p>
+<h2>The licence: inbound = outbound</h2>
+<p>The old contributing guide asked every contributor for two things: their contribution under the MIT licence, and a separate grant that let me relicense their work in future versions under other terms. That second part is the kind of clause that makes people close the tab. It asks for more than the project gives back, and for a one-person MIT project it bought me nothing I needed.</p>
+<p>So it&apos;s gone. A contribution to EPI is licensed under the same MIT licence as the project, and contributors keep the copyright to their work. This is called &quot;inbound = outbound&quot;, and GitHub&apos;s own <a href="https://docs.github.com/en/site-policy/github-terms/github-terms-of-service">terms of service</a> already say it: content you add to a repository with a licence is licensed under that licence. The contributing guide now just says so in plain words.</p>
+<h2>Who can change main</h2>
+<p><code>main</code> is protected by a ruleset: no force pushes, no deleting the branch, every change through a pull request, review threads resolved before merging, and the CI <code>check</code> job must pass. A second ruleset makes release tags (<code>v*</code>) immutable, so <code>v1.0.0</code> always points to the same code.</p>
+<p>One honest detail: the ruleset requires zero approvals, because I&apos;m the only maintainer and GitHub doesn&apos;t let you approve your own pull request. So it&apos;s not a review process. It&apos;s a guard against my own mistakes: nothing reaches <code>main</code> without passing the same checks a contributor&apos;s pull request has to pass.</p>
+<p>The name of the required check matters more than I expected. A ruleset refers to a check by its job name. When I added a job that tests the oldest and newest Python versions, I made it a separate job instead of extending <code>check</code>, so the name the ruleset requires stayed the same and the protection didn&apos;t silently break.</p>
+<h2>Turning on what GitHub gives you for free</h2>
+<p>For a public repository, most of GitHub&apos;s security features cost nothing. They&apos;re just off until you turn them on:</p>
+<ul>
+<li><strong>Secret scanning and push protection.</strong> Push protection blocks a push that contains something that looks like a token. EPI talks to GitLab, Jira, Linear, Cursor and an LLM provider, so a leaked key is the most likely accident.</li>
+<li><strong>Dependabot alerts and security updates</strong>, for known vulnerabilities in dependencies.</li>
+<li><strong>CodeQL</strong>, with the default setup, for both the Python code and the GitHub Actions workflows.</li>
+<li><strong>Private vulnerability reporting</strong>, which adds a &quot;Report a vulnerability&quot; button to the Security tab. Only the maintainer sees the report.</li>
+</ul>
+<p>CodeQL found five things on its first run. One was real: the CI workflow didn&apos;t limit the permissions of its token. That&apos;s fixed with a single line (<code>contents: read</code>), since CI only needs to read the code. The other four were false positives. Three flagged an API key &quot;stored in clear text&quot; in the generated dashboard, but the page only contains a placeholder that is replaced at deploy time. One flagged a regular expression that misses uppercase <code>&lt;SCRIPT&gt;</code> tags, in a test that searches HTML EPI generates itself. I dismissed each with a sentence saying why. A dismissed alert without a reason looks the same as one somebody ignored, to the next person and to me in a year.</p>
+<h2>A place to report problems</h2>
+<p><code>SECURITY.md</code> tells people what to do instead of opening a public issue. It lists GitHub&apos;s private reporting first, because that&apos;s where a report gets an advisory, a private discussion and a fix in one place. Email is the fallback for people who can&apos;t use GitHub.</p>
+<p>Three things in it are specific to EPI, and those took the most thought:</p>
+<ul>
+<li><strong>Scope.</strong> Generic policies say &quot;security issues&quot;. EPI&apos;s says what that means here: tokens leaking into collected data, logs or the generated HTML; the dashboard running untrusted content from repository names, commit messages or issue titles; named, per-person data appearing without the opt-in flag. That tells a reporter what I care about, and tells me what to test.</li>
+<li><strong>What&apos;s out of scope.</strong> Pasting your own API key into a report and publishing it is not a vulnerability in EPI.</li>
+<li><strong>An honest response time.</strong> EPI is maintained by one person in their own time, so the policy promises a first reply within two weeks, not 48 hours. A promise I can keep is worth more than an impressive one.</li>
+</ul>
+<p>The email address, <code>opensource@michaelmetternich.com</code>, appears in exactly two places: the security policy and the code of conduct, where reports shouldn&apos;t be public. Bug reports and feature requests go through GitHub issues. It&apos;s a separate mailbox, not a forward into my personal one. My plan was a forward with a filter into its own folder, but my mail provider has no server-side filters and the phone&apos;s mail app has no rules, so the spam would have landed in my main inbox. A separate mailbox with notifications off does the same job. Addresses in public repositories get scraped, so I expect spam. If it gets bad, I&apos;ll replace the address: two lines per repository.</p>
+<h2>A code of conduct</h2>
+<p>EPI uses the <a href="https://www.contributor-covenant.org/">Contributor Covenant</a>, with reports going to the same mailbox.</p>
+<p>This is the first thing writing this article caught. The setup added version 2.1, because that&apos;s the version most projects have and most templates still copy. While checking the facts for this section I found that version 3.0 came out in 2025: rewritten to be easier to adapt, in plainer language, and with a section on repairing harm instead of only enforcing rules. Django adopted it this year. There was no reason to start a new project on the old version, so EPI moved to 3.0 the same day. The new text also let me say who is responsible: EPI has one maintainer, who acts as the moderators and community managers the code refers to. A code of conduct that names nobody leaves a reporter guessing who will read their report.</p>
+<h2>Dependabot</h2>
+<p>Dependabot now opens pull requests for both the Python dependencies and the GitHub Actions the workflows use, monthly and grouped, so it&apos;s one pull request a month per ecosystem instead of one per package. The first one arrived the same morning: <code>actions/checkout</code> from version 4 to 7 and <code>actions/setup-python</code> from 5 to 7. The tests passed and I merged it.</p>
+<p>The second thing writing this caught was in my own advice. In <a href="/articles/keeping-up-with-vulnerabilities/">Keeping up with vulnerabilities</a> I recommended a cooldown: wait a few days before installing a new version, because that&apos;s when malicious releases get caught and pulled. When I reread that article for a link, I realised I hadn&apos;t configured one for EPI.</p>
+<p>It turned out Dependabot already waits three days by default before proposing a version update. I set it explicitly anyway: <code>cooldown: default-days: 3</code> for both ecosystems, with a comment saying why. A default can change without notice; a line in the configuration is a decision anyone can read. Security updates aren&apos;t delayed by the cooldown, so a fix for a known vulnerability still arrives straight away. That&apos;s the split I want: wait on new versions nobody has asked for, act at once on the ones that fix something.</p>
+<h2>Pinning actions by commit, not by tag</h2>
+<p>The workflows used actions like <code>actions/checkout@v7</code>. A tag like <code>v7</code> is a pointer the action&apos;s owner can move: if that account is compromised, the next run of your CI runs whatever the tag points to now, with your repository&apos;s token. That <a href="https://www.cisa.gov/news-events/alerts/2025/03/18/supply-chain-compromise-third-party-tj-actionschanged-files-cve-2025-30066-and-reviewdogaction">has happened</a> to a popular action used in thousands of repositories: its tags were moved to code that dumped CI secrets into the build logs. A commit hash can&apos;t be moved.</p>
+<p>This was on my &quot;what I didn&apos;t do&quot; list in the first version of this article. Writing it down next to &quot;a cheap next step&quot; made it hard to justify leaving, so I did it. Every action in the workflows is now pinned to a full commit hash, with the version as a comment so a person can still read it:</p>
+<pre><code class="language-yaml">- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+</code></pre>
+<p>Dependabot understands this format and updates the hash and the comment together, so pinning doesn&apos;t mean falling behind. And GitHub now has a repository setting that requires it: with &quot;require actions to be pinned to a full-length commit SHA&quot; on, a workflow that uses an action by tag fails to run. That turns a convention into a rule, including for a contributor&apos;s pull request that adds a new action.</p>
+<h2>Telling the truth about Python versions</h2>
+<p><code>pyproject.toml</code> said EPI runs on Python 3.9 and later. CI only ever tested 3.11. So I added a job that runs the tests on 3.9 and 3.13. GitHub&apos;s runners no longer ship 3.9, which reached end of life, so that job runs in the official Python container images. It passed. Now the claim is tested instead of hoped.</p>
+<h2>Encoding the project&apos;s principles in the templates</h2>
+<p>EPI has a few rules that decide what gets merged: metrics are about teams, not individuals; there&apos;s no composite score; and only outcomes get bands, while anything easy to inflate is shown as unbanded context. Those were in the README, where a contributor might not read them.</p>
+<p>Now they&apos;re in the places a contributor can&apos;t miss. The contributing guide lists them before the setup instructions. The feature request form and the pull request checklist both ask whether a new metric is an outcome or context. A question in a form gets answered; a principle in a README gets skipped.</p>
+<h2>Issues to get started</h2>
+<p>Three open issues, written for someone who has never seen the code:</p>
+<ul>
+<li><strong>Two <code>good first issue</code>s:</strong> flagging incidents caused by a deployment, so EPI can show DORA&apos;s failed deployment recovery time next to its broader time to restore; and a place to store a short team survey next to the metrics.</li>
+<li><strong>One <code>help wanted</code>:</strong> measuring DORA&apos;s fifth metric, deployment rework rate. This one has an open design question (does a hotfix count as a change failure, as rework, or both?), so the issue asks people to discuss before coding.</li>
+</ul>
+<p>Each issue says what and why, names the files and functions to change, lists the tests and docs to update, and says what must keep working. That&apos;s deliberate. Research on good first issues found that <a href="https://azaidman.github.io/publications/alderliestenCHASE2021.pdf">only about a third of them were actually picked up by newcomers</a>; the rest went to existing contributors or went stale. A label doesn&apos;t make an issue approachable. A clear starting point does.</p>
+<h2>A version number</h2>
+<p>The setup ended with version 1.0.0, a <a href="https://github.com/mjmetter/EPI/blob/main/CHANGELOG.md">changelog</a> in the Keep a Changelog format and a GitHub release. The changelog also says what counts as a breaking change for EPI: anything that breaks existing data files, configuration or command-line options needs a new major version. For a tool whose users keep months of metrics in files, that&apos;s the promise that matters.</p>
+<h2>What I didn&apos;t do</h2>
+<p><a href="https://github.com/ossf/scorecard">OpenSSF Scorecard</a> checks a repository against a list of security practices. EPI would still lose points on a few, on purpose or for now:</p>
+<ul>
+<li><strong>No required review.</strong> With one maintainer, that&apos;s not possible.</li>
+<li><strong>No signed releases and no fuzzing.</strong> For a dashboard that runs on your own data, not worth it yet.</li>
+<li><strong>Discussions are off.</strong> Issues are enough until there&apos;s a community to discuss with.</li>
+</ul>
+<h2>The checklist</h2>
+<p>For the next repository:</p>
+<ol>
+<li><strong>Licence:</strong> contributions under the project licence (inbound = outbound), no extra grants.</li>
+<li><strong>Ruleset on main:</strong> pull request required, required check by a job name that won&apos;t change, no force pushes or deletion. A second ruleset for release tags.</li>
+<li><strong>Settings:</strong> secret scanning, push protection, Dependabot alerts and security updates, CodeQL default setup (code and Actions), private vulnerability reporting, topics.</li>
+<li><strong>Workflows:</strong> <code>permissions: contents: read</code> unless a job needs more; actions pinned to a full commit hash with the version as a comment, and the repository setting that requires SHA pinning switched on.</li>
+<li><strong>SECURITY.md:</strong> private reporting first, email as fallback, a scope specific to the project, a response time you can keep.</li>
+<li><strong>CODE_OF_CONDUCT.md</strong> on the current Contributor Covenant (3.0), naming who handles reports and where they go privately; <strong>CONTRIBUTING.md</strong> with the project&apos;s principles before the setup steps.</li>
+<li><strong>Issue forms and a PR checklist</strong> that ask the questions your principles need answered.</li>
+<li><strong>Dependabot</strong> for every ecosystem, including GitHub Actions, grouped, with an explicit cooldown for version updates (security updates go straight through).</li>
+<li><strong>CI tests the versions you claim to support.</strong></li>
+<li><strong>CodeQL&apos;s first run:</strong> fix the real findings, dismiss the rest with a reason.</li>
+<li><strong>Two or three starter issues</strong> with files, tests and what must not break; <code>help wanted</code> when the design is still open.</li>
+<li><strong>A version, a changelog and a release</strong>, with a definition of a breaking change.</li>
+<li><strong>Write it down.</strong> Explaining each choice to a reader is what exposed the outdated code of conduct and the missing cooldown. Check templates against their current version instead of copying the one everyone uses.</li>
+</ol></div>
+  <p class="feedback">Questions or feedback? Email me at <a href="mailto:michael@michaelmetternich.nl">michael@michaelmetternich.nl</a> or find me on <a href="https://www.linkedin.com/in/michaelmetternich">LinkedIn</a>.</p>
+  <p class="muted mono" style="margin-top:48px"><a href="/articles/">← all writing</a></p>
+</article>
+</main>
+<footer class="site-footer" id="contact">
+  <a class="email" href="mailto:michael@michaelmetternich.nl">michael@michaelmetternich.nl</a>
+  <a class="icon" href="https://www.linkedin.com/in/michaelmetternich" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+  <a class="icon" href="https://github.com/mjmetter" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  <a href="/cv/">cv.pdf</a>
+  <span class="credit">built with Bloomreach Experience Manager (community edition)</span>
+</footer>
+</div>
+</body>
+</html>
