@@ -14,10 +14,10 @@
 <meta property="og:url" content="https://michaelmetternich.com/articles/how-much-security-is-enough/">
 <meta property="og:site_name" content="Michael Metternich">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://michaelmetternich.com/binaries/content/gallery/website/images.jpeg">
+<meta property="og:image" content="https://michaelmetternich.com/binaries/content/gallery/website/security-hero.png">
 <meta property="article:published_time" content="2026-12-05T23:00:00.000Z">
 <meta property="article:author" content="Michael Metternich">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="Michael Metternich" href="https://michaelmetternich.com/feed.xml">
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
@@ -40,8 +40,8 @@
   <p class="period"><time datetime="2026-12-06">6 December 2026</time></p>
   <h1>How much security is enough?</h1>
   <p class="introduction">The security team will always find the investment too small, and from a purely financial point of view it is easy to find it too big. As an engineering director, finding the balance is your job. Here is how I approached it, and what the research says.</p>
-  
-  <div class="prose"><p>In <a href="/articles/kpis-that-dont-fight-each-other/">KPIs that don&apos;t fight each other</a> I wrote that every organization wants reliability, low cost and a full roadmap, and that the question is what wins when they collide. Security is the clearest example of that collision, because there is no natural end to it.</p>
+  <img class="hero-image" src="/binaries/content/gallery/website/security-hero.png" alt="">
+  <div class="prose"><p>In <a href="/articles/kpis-that-dont-fight-each-other" data-type="internal">KPIs that don&apos;t fight each other</a> I wrote that every organization wants reliability, low cost and a full roadmap, and that the question is what wins when they collide. Security is the clearest example of that collision, because there is no natural end to it.</p>
 
 <h2>There is always more to do</h2>
 
@@ -81,40 +81,36 @@
 
 <p>The frameworks agree. <a href="https://owaspsamm.org/docs/getting-started/">OWASP SAMM</a>, a widely used maturity model for software security, doesn&apos;t ask you to reach the highest level everywhere. You choose a target level per practice that fits your situation, and improve in steps.</p>
 
-<p>There is even an economic ceiling. The <a href="https://en.wikipedia.org/wiki/Gordon%E2%80%93Loeb_model">Gordon-Loeb model</a> from economics shows that, under broad assumptions, it rarely makes sense to spend more on protecting something than about 37% of the loss you expect from it. The exact number is debated, and the hard part is estimating the expected loss. But the idea is useful in a conversation with a security team: there is a point where more is no longer better, and it is set by what you could lose.</p>
-
-<p>To have that conversation with Product, I like the four questions from the <a href="https://threatmodelingmanifesto.org/">Threat Modeling Manifesto</a>: What are we working on? What can go wrong? What are we going to do about it? Did we do a good enough job? They need no security background, and they turn &quot;is this secure?&quot; into a discussion about this product, these customers and this exposure.</p>
-
 <p>Whatever the balance, a few things I would always want: a vulnerability scan on every external package, a clear process for security findings, and a central overview of all open findings. How I would set those up is the subject of the <a href="/articles/keeping-up-with-vulnerabilities/">next article</a>.</p>
 
-<h2>Hire people you need to brake</h2>
+<h2>Hire people who raise the bar</h2>
 
-<p>What always helped me most was hiring engineers who care more about security than average. Then my job was to stop them from going too far, instead of pushing everyone else to take security seriously. Braking is much easier than pushing.</p>
+<p>What always helped me most was hiring engineers who care more about security than average. Then my job was no longer to convince everyone to take security seriously, but to agree with them how far to go. That is a much easier conversation to have.</p>
 
 <p>This is close to what the security world calls security champions: engineers in the product teams who take a special interest in security. OWASP&apos;s guidance says champions <a href="https://owasp.org/www-project-security-culture/stable/4-Security_Champions/">should be nominated, not assigned</a>. Hiring for it is a way of making sure there is someone to nominate.</p>
 
 <p>Three things I would add now.</p>
 
-<p><strong>The brake needs a yardstick.</strong> If stopping someone from going too far is a personal judgment call every time, it becomes a negotiation, and it depends on who is in the room. Agree with Product how much risk the product accepts, using the three factors above, and brake against that.</p>
+<p><strong>Agree where the bar sits.</strong> If how far to go is a personal judgment call every time, it becomes a negotiation, and it depends on who is in the room. Agree with Product how much risk the product accepts, using the three factors above, and hold everyone to that, in both directions.</p>
 
 <p><strong>Make the secure way the easy way.</strong> Netflix calls it the <a href="https://www.slideshare.net/diannemarsh/the-paved-road-at-netflix">paved road</a>: central teams offer a well-supported default path, and teams that take it get security, monitoring and deployment for free. They may leave the road, but then it&apos;s on them. Security champions are most valuable when they help build that road, rather than review every team&apos;s detours.</p>
 
-<p><strong>Champions don&apos;t take the responsibility away from everyone else.</strong> The risk of having a few people who care a lot is that the rest stop caring: the champion will spot it in the review, the security team will find it in the scan. That doesn&apos;t work. The engineer who writes the code is still the first one who can see that an input isn&apos;t checked or a key ends up in a log file. Champions make that easier; they don&apos;t take it over. And people only report their own mistakes if that is safe to do. An engineer who accidentally commits a password should say so within minutes, not hope nobody notices. Google&apos;s DORA research found that the <a href="https://dora.dev/research/2022/">biggest predictor of good security practices is culture, not tools</a>, and in particular teams with high trust and little blame.</p>
+<p><strong>Champions don&apos;t take the responsibility away from everyone else.</strong> The risk of having a few people who care a lot is that the rest stop caring: the champion will spot it in the review, the security team will find it in the scan. That doesn&apos;t work. The engineer who writes the code is still the first one who can see that an input isn&apos;t checked or an error message reveals too much. Champions make that easier; they don&apos;t take it over. And people only report their own mistakes if that is safe to do. An engineer who realizes a change they shipped made something weaker should say so straight away, not hope nobody notices. Google&apos;s DORA research found that the <a href="https://dora.dev/research/2022/">biggest predictor of good security practices is culture, not tools</a>, and in particular teams with high trust and little blame.</p>
 
 <h2>Small steps, every month</h2>
 
-<p>Once a product is relatively stable, I used the monthly KPI review from <a href="/articles/kpis-that-dont-fight-each-other" data-type="internal">my earlier article</a> to ask whether there were ideas or initiatives to improve our security setup. Not as a separate security meeting, but next to uptime, cost and customer issues, where it competes for attention like everything else.</p>
+<p>Once a product is relatively stable, use the <a href="/articles/kpis-that-dont-fight-each-other" data-type="internal">monthly KPI review from my earlier article</a> to ask whether there are ideas or initiatives to improve your security setup. Not as a separate security meeting, but next to uptime, cost and customer issues, where it competes for attention like everything else.</p>
 
-<p>The mindset I always tried to build: continuous, small improvements matter far more than an occasional huge effort. The research says the same. Veracode&apos;s yearly study found that the best organizations <a href="https://www.veracode.com/wp-content/uploads/2025/02/State-of-Software-Security-2025.pdf">fix about 10% of their open findings every month</a>; the ones that fall behind, less than 1%. What separates them is not a heroic cleanup, but a steady share every month.</p>
+<p>The mindset I always tried to build: continuous, small improvements matter far more than an occasional huge effort. The research says the same. Veracode&apos;s yearly study found that the best organizations <a href="https://www.veracode.com/wp-content/uploads/2025/02/State-of-Software-Security-2025.pdf">fix about 10% of their open findings every month</a>; the ones that fall behind, fix less than 1%. What separates them is not a heroic cleanup, but a steady share every month.</p>
 
-<p>I would add one nuance. Sometimes a big effort is needed. Microsoft&apos;s Trustworthy Computing push <a href="https://microsoft.com/en-us/security/blog/2022/01/21/celebrating-20-years-of-trustworthy-computing">stopped new Windows development for two months</a> to review code and train thousands of engineers, and it worked, because it ended in a permanent process. Two decades later, a US review board <a href="https://www.techtarget.com/cybersecurity/news/366577765/Cyber-Safety-Review-Board-slams-Microsoft-security-failures">called Microsoft&apos;s security culture inadequate</a> after a breach, and pointed back to the old principle that security should win over features. A big push can get you out of a hole. Only the habit afterwards keeps you out of it.</p>
+<p>One nuance: sometimes a big push is needed to get out of a hole. Only the habit afterwards keeps you out of it.</p>
 
 <h2>If you lead an engineering organization</h2>
 
 <ol>
  <li>Explain the risks outside engineering, with the full picture: breach cost, lost deals and regulation, not only credits.</li>
  <li>Decide what is enough based on the state of the product, its customers and its exposure, and agree it with Product.</li>
- <li>Hire people you need to brake, and brake against that agreed yardstick.</li>
+ <li>Hire people who raise the bar, and agree with Product where it sits.</li>
  <li>Make the secure way the easy way.</li>
  <li>Keep everyone responsible for security, and make it safe to report mistakes.</li>
  <li>Improve a little every month. Save the big push for when you&apos;re in a hole, and make sure a habit follows it.</li>

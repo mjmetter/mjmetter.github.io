@@ -14,10 +14,10 @@
 <meta property="og:url" content="https://michaelmetternich.com/articles/keeping-up-with-vulnerabilities/">
 <meta property="og:site_name" content="Michael Metternich">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://michaelmetternich.com/binaries/content/gallery/website/images.jpeg">
+<meta property="og:image" content="https://michaelmetternich.com/binaries/content/gallery/website/vulnerabilities-hero.png">
 <meta property="article:published_time" content="2026-12-05T23:00:00.000Z">
 <meta property="article:author" content="Michael Metternich">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="Michael Metternich" href="https://michaelmetternich.com/feed.xml">
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
@@ -40,7 +40,7 @@
   <p class="period"><time datetime="2026-12-06">6 December 2026</time></p>
   <h1>Keeping up with vulnerabilities</h1>
   <p class="introduction">Scanning your dependencies is the easy part. Deciding what to update, who owns a finding and how fast customers get the fix is where it goes wrong. Here is how I would set it up now, and where I changed my mind.</p>
-  
+  <img class="hero-image" src="/binaries/content/gallery/website/vulnerabilities-hero.png" alt="">
   <div class="prose"><p>In <a href="/articles/how-much-security-is-enough/">How much security is enough?</a> I argued that the right amount of security depends on the state of the product, its customers and its exposure. Some things I would want regardless: a vulnerability scan on every external package, a clear process for security findings, and an overview of all of them. This article is about those.</p>
 <h2>Update by default</h2>
 <p>Most of the code in a modern product is not written by your own engineers, and attackers know it. In the latest OWASP Top 10, the best-known list of web application risks, <a href="https://owasp.org/Top10/2025/A03_2025-Software_Supply_Chain_Failures/">software supply chain failures</a> entered at number three. Verizon&apos;s yearly breach report found that <a href="https://www.verizon.com/about/news/2025-data-breach-investigations-report">third parties were involved in 30% of breaches</a>, double the year before, and that exploiting a known vulnerability was how 20% of breaches started.</p>
@@ -57,21 +57,21 @@
 </ul>
 <p>One condition makes all of this work: tests you trust. Updating is only cheap if your tests tell you when an update broke something. That deserves its own article.</p>
 <h2>Who owns a finding</h2>
-<p>The second thing I would always want is a clear process for security findings. Ours changed over time, and its weak spots taught me more than the process itself.</p>
-<p>We started with a weekly meeting where we triaged everything that came in: issues generated automatically from security scans, findings from the yearly security test by an outside company, and customer issues that were escalated to engineering. Each finding went to the backlog of the team responsible for that part of the product. That team then worked with its product manager to resolve it in time, balanced against the product backlog. When a team fell too far behind, it escalated for a dedicated security sprint.</p>
-<p>That put security where the knowledge was, and it made the trade-off against product work explicit. But it had a big weakness: there was no central overview. Every finding lived in some team&apos;s backlog, and nobody could see at a glance how many were open, how old they were, or which team was falling behind.</p>
-<p>Then a dedicated security team got involved, and at first things got worse. Not because of the people, but because it became unclear who triaged findings and who created the issues. The security team assumed the engineering teams did; the teams assumed the security team did. Findings fell between them.</p>
-<p>Two lessons. Adding a security team adds expertise, but it doesn&apos;t automatically add ownership: agree explicitly who triages, who creates the issue and who decides on the deadline. And distributing the work doesn&apos;t mean distributing the overview: someone has to see all findings in one place.</p>
-<p>Bloomreach Content has since gone a step further and opened that overview to customers: a <a href="https://developers.bloomreach.com/about/content-vulnerability-dashboard.html">vulnerability dashboard</a> that shows the reported vulnerabilities across the supported releases, with their severity and the version that fixes them. Next to it there is a <a href="https://xmdocumentation.bloomreach.com/security-issues-list.html">public list of security issues</a>, each with the releases that fixed it. That is a strong signal of confidence. It answers most of a customer&apos;s security questions before they are asked, and it makes it very hard for findings to quietly pile up.</p>
+<p>The second thing I would always want is a clear process for security findings.</p>
+<p>A common setup, and a good start, is a weekly triage of everything that comes in: issues generated automatically from security scans, findings from a yearly test by an outside company, and customer issues escalated to engineering. Each finding goes to the backlog of the team responsible for that part of the product, and that team works with its product manager to resolve it in time, balanced against the product backlog. A team that falls too far behind gets a dedicated security sprint.</p>
+<p>That puts security where the knowledge is, and it makes the trade-off against product work explicit. Its weak spot is the overview. When every finding lives in some team&apos;s backlog, it takes deliberate effort to see how many are open, how old they are, and which team needs help.</p>
+<p>The other moment to watch is when a dedicated security team joins. It brings expertise, but it doesn&apos;t automatically bring ownership. If nobody agrees who triages a finding and who creates the issue, each side can assume the other does.</p>
+<p>Two lessons. Agree explicitly who triages, who creates the issue and who decides on the deadline, especially when a security team is added. And distributing the work doesn&apos;t mean distributing the overview: someone has to see all findings in one place.</p>
+<p>Some vendors go a step further and open that overview to customers. Bloomreach Content, for example, publishes a <a href="https://developers.bloomreach.com/about/content-vulnerability-dashboard.html">vulnerability dashboard</a> that shows the reported vulnerabilities across the supported releases, with their severity and the version that fixes them. Next to it there is a <a href="https://xmdocumentation.bloomreach.com/security-issues-list.html">public list of security issues</a>, each with the releases that fixed it. It answers most of a customer&apos;s security questions before they are asked.</p>
 <p>A few more things make a process like this concrete.</p>
 <ul>
 <li><strong>Deadlines per severity.</strong> The payment card standard PCI DSS, for example, requires <a href="https://www.pcisecuritystandards.org/faqs/1597/">critical patches within one month of release</a>. For actively exploited vulnerabilities, CISA, the US cybersecurity agency, keeps a <a href="https://www.cisa.gov/known-exploited-vulnerabilities">public list</a> and urges every organization to treat it as a priority.</li>
 <li><strong>A way in for outsiders.</strong> A vulnerability disclosure policy and a <code>security.txt</code> file tell researchers where to report what they find, instead of posting it online.</li>
-<li><strong>Watch the age of open findings.</strong> Veracode&apos;s yearly study found that nearly half of applications carry <a href="https://www.veracode.com/wp-content/uploads/2026-State-of-Software-Security-Report.pdf">security debt</a>: findings open for more than a year. Findings that pile up don&apos;t go away. Eventually customers notice them, and they don&apos;t come back.</li>
+<li><strong>Watch the age of open findings.</strong> Veracode&apos;s yearly study found that nearly half of applications carry <a href="https://www.veracode.com/wp-content/uploads/2026-State-of-Software-Security-Report.pdf">security debt</a>: findings open for more than a year. Tracking the age of findings, not just the count, shows that early.</li>
 </ul>
 <h2>Let customers choose their ring</h2>
 <p>The best balance I found didn&apos;t come from a security discussion. It came from customer complaints.</p>
-<p>On Bloomreach Content and Engagement, some customers complained about open vulnerabilities and wanted fixes faster. Others complained that there were too many changes and wanted more stability. Both were right, and no single release schedule could satisfy both.</p>
+<p>On the platforms I ran, some customers wanted security fixes as fast as possible. Others wanted fewer changes and more stability. Both were right, and no single release schedule could satisfy both.</p>
 <p>We already deployed in rings: a new release first went to an internal ring, then to successive groups of customers. So we moved the customers who wanted fixes fast to one of the earlier rings, and the customers who wanted stability to the last ring. The trade-off between security and stability became a choice the customer made, instead of one we made for everybody.</p>
 <p>To make that work, you need two things.</p>
 <p><strong>At least three real production rings,</strong> next to the internal one. With only two, every customer is either first or last. With three, the middle ring is the default, and you have room to move customers in both directions.</p>

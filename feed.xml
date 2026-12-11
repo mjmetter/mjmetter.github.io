@@ -29,13 +29,6 @@
     <description>AI made writing tests almost free. That removes the oldest excuse for not testing, and creates a new risk: a growing pile of tests that check very little. Here is what I did, what I would do differently, and what the research says.</description>
   </item>
   <item>
-    <title>Keeping up with vulnerabilities</title>
-    <link>https://michaelmetternich.com/articles/keeping-up-with-vulnerabilities/</link>
-    <guid isPermaLink="true">https://michaelmetternich.com/articles/keeping-up-with-vulnerabilities/</guid>
-    <pubDate>Sat, 05 Dec 2026 23:00:00 GMT</pubDate>
-    <description>Scanning your dependencies is the easy part. Deciding what to update, who owns a finding and how fast customers get the fix is where it goes wrong. Here is how I would set it up now, and where I changed my mind.</description>
-  </item>
-  <item>
     <title>How much security is enough?</title>
     <link>https://michaelmetternich.com/articles/how-much-security-is-enough/</link>
     <guid isPermaLink="true">https://michaelmetternich.com/articles/how-much-security-is-enough/</guid>
@@ -43,10 +36,17 @@
     <description>The security team will always find the investment too small, and from a purely financial point of view it is easy to find it too big. As an engineering director, finding the balance is your job. Here is how I approached it, and what the research says.</description>
   </item>
   <item>
+    <title>Keeping up with vulnerabilities</title>
+    <link>https://michaelmetternich.com/articles/keeping-up-with-vulnerabilities/</link>
+    <guid isPermaLink="true">https://michaelmetternich.com/articles/keeping-up-with-vulnerabilities/</guid>
+    <pubDate>Sat, 05 Dec 2026 23:00:00 GMT</pubDate>
+    <description>Scanning your dependencies is the easy part. Deciding what to update, who owns a finding and how fast customers get the fix is where it goes wrong. Here is how I would set it up now, and where I changed my mind.</description>
+  </item>
+  <item>
     <title>Which customers make you money?</title>
     <link>https://michaelmetternich.com/articles/which-customers-make-you-money/</link>
     <guid isPermaLink="true">https://michaelmetternich.com/articles/which-customers-make-you-money/</guid>
-    <pubDate>Fri, 04 Dec 2026 14:00:00 GMT</pubDate>
+    <pubDate>Thu, 03 Dec 2026 23:00:00 GMT</pubDate>
     <description>When I took over a hosting platform, nobody knew which customers were profitable, and every request for more resources was treated as a technical problem. Splitting costs into what it takes to serve a customer and what it takes to build the product changed that. Here is how we did it, the three margins we used, and what I would watch out for.</description>
   </item>
   <item>
