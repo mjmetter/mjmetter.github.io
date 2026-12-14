@@ -6,7 +6,14 @@
   <atom:link href="https://michaelmetternich.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Engineering leader for platforms, infrastructure and what they cost to run</description>
   <language>en</language>
-  <lastBuildDate>Wed, 09 Dec 2026 23:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 13 Dec 2026 23:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Publishing to Maven Central is a chain of proofs</title>
+    <link>https://michaelmetternich.com/articles/publishing-to-maven-central/</link>
+    <guid isPermaLink="true">https://michaelmetternich.com/articles/publishing-to-maven-central/</guid>
+    <pubDate>Sun, 13 Dec 2026 23:00:00 GMT</pubDate>
+    <description>Until now, anyone who wanted my Markdown import for the CMS had to clone the repository and build it first. Now it&#39;s three lines in a pom file. Getting there was my first release to Maven Central, and it turned out not to be an upload at all: it&#39;s a series of proofs, each one checkable by someone who has never met me. Here is what each proof is for, and the one thing none of them can prove.</description>
+  </item>
   <item>
     <title>From public repo to open source project</title>
     <link>https://michaelmetternich.com/articles/from-public-repo-to-open-source-project/</link>
@@ -29,18 +36,18 @@
     <description>AI made writing tests almost free. That removes the oldest excuse for not testing, and creates a new risk: a growing pile of tests that check very little. Here is what I did, what I would do differently, and what the research says.</description>
   </item>
   <item>
-    <title>How much security is enough?</title>
-    <link>https://michaelmetternich.com/articles/how-much-security-is-enough/</link>
-    <guid isPermaLink="true">https://michaelmetternich.com/articles/how-much-security-is-enough/</guid>
-    <pubDate>Sat, 05 Dec 2026 23:00:00 GMT</pubDate>
-    <description>The security team will always find the investment too small, and from a purely financial point of view it is easy to find it too big. As an engineering director, finding the balance is your job. Here is how I approached it, and what the research says.</description>
-  </item>
-  <item>
     <title>Keeping up with vulnerabilities</title>
     <link>https://michaelmetternich.com/articles/keeping-up-with-vulnerabilities/</link>
     <guid isPermaLink="true">https://michaelmetternich.com/articles/keeping-up-with-vulnerabilities/</guid>
     <pubDate>Sat, 05 Dec 2026 23:00:00 GMT</pubDate>
     <description>Scanning your dependencies is the easy part. Deciding what to update, who owns a finding and how fast customers get the fix is where it goes wrong. Here is how I would set it up now, and where I changed my mind.</description>
+  </item>
+  <item>
+    <title>How much security is enough?</title>
+    <link>https://michaelmetternich.com/articles/how-much-security-is-enough/</link>
+    <guid isPermaLink="true">https://michaelmetternich.com/articles/how-much-security-is-enough/</guid>
+    <pubDate>Sat, 05 Dec 2026 23:00:00 GMT</pubDate>
+    <description>The security team will always find the investment too small, and from a purely financial point of view it is easy to find it too big. As an engineering director, finding the balance is your job. Here is how I approached it, and what the research says.</description>
   </item>
   <item>
     <title>Which customers make you money?</title>

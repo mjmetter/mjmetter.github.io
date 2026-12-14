@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publishing to Maven Central is a chain of proofs · Michael Metternich</title>
+<meta name="description" content="Until now, anyone who wanted my Markdown import for the CMS had to clone the repository and build it first. Now it&#39;s three lines in a pom file. Getting there was my first release to Maven Central, and it turned out not to be an upload at all: it&#39;s a series of proofs, each one checkable by someone who has never met me. Here is what each proof is for, and the one thing none of them can prove.">
+<meta name="theme-color" content="#0E1116">
+<link rel="canonical" href="https://michaelmetternich.com/articles/publishing-to-maven-central/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Publishing to Maven Central is a chain of proofs">
+<meta property="og:description" content="Until now, anyone who wanted my Markdown import for the CMS had to clone the repository and build it first. Now it&#39;s three lines in a pom file. Getting there was my first release to Maven Central, and it turned out not to be an upload at all: it&#39;s a series of proofs, each one checkable by someone who has never met me. Here is what each proof is for, and the one thing none of them can prove.">
+<meta property="og:url" content="https://michaelmetternich.com/articles/publishing-to-maven-central/">
+<meta property="og:site_name" content="Michael Metternich">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://michaelmetternich.com/binaries/content/gallery/website/maven-central-hero.png">
+<meta property="article:published_time" content="2026-12-13T23:00:00.000Z">
+<meta property="article:author" content="Michael Metternich">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Michael Metternich" href="https://michaelmetternich.com/feed.xml">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script>window.goatcounter = { path: (p) => location.host + p };</script>
+<script data-goatcounter="https://michaelmetternich.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="site-header">
+  <a class="home" href="/">Michael Metternich</a>
+  <nav aria-label="Main"><a href="/experience/">experience</a>
+    <a href="/articles/">writing</a>
+    <a href="/#contact">contact</a>
+    <a class="cv" href="/cv/">cv.pdf</a>
+    <a class="lang" href="https://michaelmetternich.nl/" hreflang="nl" lang="nl">nederlands</a></nav>
+</header>
+<main>
+
+<article class="article">
+  <p class="period"><time datetime="2026-12-14">14 December 2026</time></p>
+  <h1>Publishing to Maven Central is a chain of proofs</h1>
+  <p class="introduction">Until now, anyone who wanted my Markdown import for the CMS had to clone the repository and build it first. Now it&#39;s three lines in a pom file. Getting there was my first release to Maven Central, and it turned out not to be an upload at all: it&#39;s a series of proofs, each one checkable by someone who has never met me. Here is what each proof is for, and the one thing none of them can prove.</p>
+  <img class="hero-image" src="/binaries/content/gallery/website/maven-central-hero.png" alt="">
+  <div class="prose"><h2>Three lines instead of a build</h2>
+<p><a href="https://github.com/mjmetter/brxm-markdown-import">brxm-markdown-import</a> adds an API to the CMS this site runs on: send it a Markdown file and it creates or updates the article, without a restart. I wrote about <a href="/articles/building-a-tool-with-my-own-workflow/">building it</a> and about <a href="/articles/from-public-repo-to-open-source-project/">making it a project other people can contribute to</a>. One step from that second article was still open: a stranger who wanted to use it had to clone the repository, run <code>mvn install</code>, and only then add it to their project.</p>
+<p><a href="https://central.sonatype.com/">Maven Central</a> is the repository every Maven build already knows about. Publish there, and installing becomes this:</p>
+<pre><code class="language-xml">&lt;dependency&gt;
+  &lt;groupId&gt;nl.michaelmetternich&lt;/groupId&gt;
+  &lt;artifactId&gt;brxm-markdown-import&lt;/artifactId&gt;
+  &lt;version&gt;1.0.1&lt;/version&gt;
+&lt;/dependency&gt;
+</code></pre>
+<p>I had never published there. I expected an upload form. What I found is a chain: the repository proves who I am, my key proves which files are mine, a public key server lets anyone check that, and a validation step checks the whole package before it becomes permanent. Each link answers a question a user would otherwise have to take on trust.</p>
+<p>As with the earlier articles, I did this with Claude. It wrote the build configuration, ran the builds and the checks, and kept a log for this article. I did the parts that belong to a person: creating the account, adding a DNS record, choosing the key&apos;s passphrase, and pressing the button that makes it permanent. The passphrase and the access token never went through the chat.</p>
+<h2>Proof 1: who you are</h2>
+<p>Everything on Central lives under a <a href="https://central.sonatype.org/register/namespace/">namespace</a>, and the namespace is the start of the <a href="https://maven.apache.org/guides/mini/guide-naming-conventions.html">groupId</a>. Before you can publish anything under <code>nl.michaelmetternich</code>, you have to prove that name is yours.</p>
+<p>There are two ways. If you own a domain, you claim its <a href="https://en.wikipedia.org/wiki/Reverse_domain_name_notation">reverse</a> (<code>michaelmetternich.nl</code> becomes <code>nl.michaelmetternich</code>), and the publishing portal gives you a code to put in a DNS <a href="https://en.wikipedia.org/wiki/TXT_record">TXT record</a>. Only the owner of the domain can do that. If you don&apos;t own a domain, you sign in with GitHub and get <code>io.github.&lt;username&gt;</code> for free: the sign-in is the proof. I got that one without asking, just by logging in.</p>
+<p>I used the domain, because the project already used that groupId and it doesn&apos;t tie the project to one code hosting site. The record was live within minutes. The portal took a few days to notice. If I did it again, I&apos;d register the namespace first, before touching any code.</p>
+<p>The groupId is also the one decision you can&apos;t revisit. Once a version is published under a name, that name is in other people&apos;s builds. Moving means a new name and asking everyone to switch.</p>
+<h2>Proof 2: which files are yours</h2>
+<p>A namespace says who may publish. It doesn&apos;t say that the file you download is the file I built. For that, every file in a release is <a href="https://central.sonatype.org/publish/requirements/gpg/">signed</a> with a <a href="https://gnupg.org/">GPG</a> key, and the signature travels with it as a <code>.asc</code> file.</p>
+<p>The key is one I made for this: a modern <a href="https://en.wikipedia.org/wiki/Elliptic-curve_cryptography">elliptic-curve</a> key (<a href="https://en.wikipedia.org/wiki/EdDSA">Ed25519</a>), for the project&apos;s address rather than my personal one, because the name and address in a public key are public forever. It expires after two years. Extending it is one command, and if I ever lose it, it goes stale on its own instead of being trusted indefinitely.</p>
+<p>A signature proves something narrow but useful. If a single byte of the jar changes after I signed it, on a mirror, in a cache, or on its way to your build, the signature no longer matches. It says nothing about whether the code is any good. That comes later.</p>
+<p>The signing lives in a separate <a href="https://maven.apache.org/guides/introduction/introduction-to-profiles.html">Maven profile</a>, <code>release</code>. A normal build and the CI pipeline don&apos;t use it, so a contributor can build and test the project without a key of their own. Only a release asks for it.</p>
+<h2>Proof 3: anyone can check</h2>
+<p>A signature is only useful if you can find the public key to check it against. So the public key goes to public <a href="https://en.wikipedia.org/wiki/Key_server_(cryptographic)">key servers</a>, and Central looks it up there when it validates a release.</p>
+<p>I uploaded it to two. They behave differently, which is worth knowing before you choose. <a href="https://keys.openpgp.org/about">keys.openpgp.org</a> stores the key at once, but only shows the name and address after it has mailed that address and someone has clicked the link. You can also remove a key there later. <a href="https://keyserver.ubuntu.com/">keyserver.ubuntu.com</a> shows everything immediately, and never deletes anything. At most, you can mark a key as revoked.</p>
+<p>The <a href="https://en.wikipedia.org/wiki/Public_key_fingerprint">fingerprint</a>, the 40-character identifier of the key, is in the <a href="https://github.com/mjmetter/brxm-markdown-import/releases/tag/v1.0.1">release notes</a> on GitHub and in the project&apos;s <a href="https://github.com/mjmetter/brxm-markdown-import/blob/main/RELEASING.md">release instructions</a>. That closes the loop for a careful user: download the jar, download the key by its fingerprint, check the signature. After the release I did exactly that from the public repository, as a stranger would. The signatures checked out, and the jar was byte for byte the one built on my laptop.</p>
+<h2>Proof 4: the package is complete</h2>
+<p>The last link is the publishing portal itself. A release is uploaded as one bundle, and the portal validates it before anything becomes public. It refuses a release that is missing any of <a href="https://central.sonatype.org/publish/requirements/">these</a>:</p>
+<ul>
+<li>the jar and its pom, plus a jar with the <strong>sources</strong> and one with the <strong>documentation</strong>, so an IDE can show both</li>
+<li>a signature for every file, from a key it can find</li>
+<li><a href="https://en.wikipedia.org/wiki/Checksum">checksums</a> for every file</li>
+<li>in the pom: a name, a description, a URL, a licence, the developers and the location of the source code</li>
+</ul>
+<p>Some of this I had, some I didn&apos;t. The pom had a licence but no developers and no source location. I added my name and GitHub profile, and deliberately no email address: every copy of that pom, in every build that ever downloads it, would carry it.</p>
+<p>The <a href="https://central.sonatype.org/publish/publish-portal-maven/">plugin that uploads the bundle</a> did more than I asked. It added md5, sha1, sha256 and sha512 checksums for every file, 24 files in all for a release that is really one jar. And it waits until the portal has validated the bundle, so a missing piece fails the build on my laptop, not after publishing.</p>
+<p>One question I couldn&apos;t answer in advance: the pom points to the CMS vendor&apos;s own Maven repository, because the CMS libraries aren&apos;t on Central. Central discourages that in published poms. Validation accepted it, which settled it.</p>
+<p>Then the portal waits. I set the upload to stop at &quot;validated&quot;, so a person looks at the deployment and presses Publish. About ten minutes after I did, the jar was <a href="https://central.sonatype.com/artifact/nl.michaelmetternich/brxm-markdown-import">on Central</a>.</p>
+<h2>What none of the proofs cover</h2>
+<p>The chain proves who published, which files, that they are intact and that the package is complete. It doesn&apos;t prove the code works. And it can&apos;t be undone: a published version can <a href="https://central.sonatype.org/faq/can-i-change-a-component/">never be changed or removed</a>. A mistake costs a version number, and stays visible forever.</p>
+<p>That made me more careful about what went into the release than I would otherwise have been, and it paid off once. I meant 1.0.1 as a packaging release: the same code, now on Central. While writing the <a href="https://github.com/mjmetter/brxm-markdown-import/blob/main/CHANGELOG.md">changelog</a> I read what a recent automatic dependency update from <a href="https://docs.github.com/en/code-security/dependabot">Dependabot</a> had actually changed. It had upgraded the <a href="https://github.com/commonmark/commonmark-java">Markdown library</a>, which is bundled inside the jar. So 1.0.1 would turn the same Markdown into HTML with a different library version than 1.0.0. Not a packaging release after all.</p>
+<p>So before the upload I checked it twice. First the cheap way: I converted all eleven articles that went in through the import with both versions and compared the output. They came out identical. Then the real way: the new version in a running CMS, with the wrong password, an unknown field, a new document and an update of that document. A copy of a real article went in, and the stored text matched what the old version had stored for the original.</p>
+<p>That test also corrected the documentation. The changelog said the new version was tested with one version of the CMS. My site had moved on to the next patch release, so that&apos;s what it was actually tested with. A small difference, but a changelog that claims a test nobody ran is exactly the kind of thing you can&apos;t take back once it&apos;s published.</p>
+<h2>Choices I made on purpose</h2>
+<ul>
+<li><strong>Releases are by hand, from my laptop.</strong> A release workflow in CI would need the access token and the private key stored as repository secrets. For a project that releases a few times a year, that&apos;s more to protect than it saves.</li>
+<li><strong>Nothing becomes public without a person.</strong> The upload stops after validation; publishing is a click.</li>
+<li><strong>The release steps are <a href="https://github.com/mjmetter/brxm-markdown-import/blob/main/RELEASING.md">written down</a></strong> in the repository, including the order that works with a protected main branch: merge the release version through a pull request, upload from main, check, publish, and only then tag it. Tagging last means a tag never points to a version that didn&apos;t make it.</li>
+</ul>
+<h2>The checklist</h2>
+<p>For the next project:</p>
+<ol>
+<li><strong>Register the namespace first.</strong> It can take days. Use a domain you control, or <code>io.github.&lt;you&gt;</code> if you don&apos;t have one.</li>
+<li><strong>Make a key for the project</strong>, with the project&apos;s address and an expiry date. Put the passphrase in a password manager, and a backup of the private key next to it.</li>
+<li><strong>Publish the public key</strong> to more than one key server, and put the fingerprint in your release notes.</li>
+<li><strong>Complete the pom:</strong> developers (without an email address), source location, licence, description.</li>
+<li><strong>Put sources, documentation, signing and upload in a release profile</strong>, so normal builds and contributors don&apos;t need a key.</li>
+<li><strong>Keep the access token out of the repository</strong>, in your <a href="https://maven.apache.org/settings.html">Maven settings</a>, readable only by you.</li>
+<li><strong>Upload to &quot;validated&quot;, not straight to published</strong>, and look at the deployment before you press the button.</li>
+<li><strong>Read what changed since the last release</strong>, including what your dependency bot merged. The changelog is where you find out.</li>
+<li><strong>Test the release candidate where it will run</strong>, not only in unit tests.</li>
+<li><strong>After publishing, be your own first user:</strong> download it from Central into an empty local repository and check the signature.</li>
+</ol></div>
+  <p class="feedback">Questions or feedback? Email me at <a href="mailto:michael@michaelmetternich.nl">michael@michaelmetternich.nl</a> or find me on <a href="https://www.linkedin.com/in/michaelmetternich">LinkedIn</a>.</p>
+  <p class="muted mono" style="margin-top:48px"><a href="/articles/">← all writing</a></p>
+</article>
+</main>
+<footer class="site-footer" id="contact">
+  <a class="email" href="mailto:michael@michaelmetternich.nl">michael@michaelmetternich.nl</a>
+  <a class="icon" href="https://www.linkedin.com/in/michaelmetternich" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+  <a class="icon" href="https://github.com/mjmetter" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  <a href="/cv/">cv.pdf</a>
+  <span class="credit">built with Bloomreach Experience Manager (community edition)</span>
+</footer>
+</div>
+</body>
+</html>
