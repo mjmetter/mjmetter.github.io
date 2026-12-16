@@ -22,13 +22,6 @@
     <description>EPI was on GitHub, but only in the sense that anyone could read it. Nobody could safely report a security problem, contributors would have signed away more rights than they got back, and nothing stopped me from pushing a broken main. Here is what I changed in one morning to make it a project other people can work on, the gaps that writing this article exposed, and the checklist I&#39;ll use for the next one.</description>
   </item>
   <item>
-    <title>Who watches the tests?</title>
-    <link>https://michaelmetternich.com/articles/who-watches-the-tests/</link>
-    <guid isPermaLink="true">https://michaelmetternich.com/articles/who-watches-the-tests/</guid>
-    <pubDate>Sun, 06 Dec 2026 23:00:00 GMT</pubDate>
-    <description>More tests only help if they stay fast, and if someone checks whether they catch anything across all teams. How I kept feedback fast, how I would organize QA next time, and where I should have pushed harder.</description>
-  </item>
-  <item>
     <title>When tests are cheap, measure what they catch</title>
     <link>https://michaelmetternich.com/articles/when-tests-are-cheap/</link>
     <guid isPermaLink="true">https://michaelmetternich.com/articles/when-tests-are-cheap/</guid>
@@ -36,11 +29,11 @@
     <description>AI made writing tests almost free. That removes the oldest excuse for not testing, and creates a new risk: a growing pile of tests that check very little. Here is what I did, what I would do differently, and what the research says.</description>
   </item>
   <item>
-    <title>Keeping up with vulnerabilities</title>
-    <link>https://michaelmetternich.com/articles/keeping-up-with-vulnerabilities/</link>
-    <guid isPermaLink="true">https://michaelmetternich.com/articles/keeping-up-with-vulnerabilities/</guid>
-    <pubDate>Sat, 05 Dec 2026 23:00:00 GMT</pubDate>
-    <description>Scanning your dependencies is the easy part. Deciding what to update, who owns a finding and how fast customers get the fix is where it goes wrong. Here is how I would set it up now, and where I changed my mind.</description>
+    <title>Who watches the tests?</title>
+    <link>https://michaelmetternich.com/articles/who-watches-the-tests/</link>
+    <guid isPermaLink="true">https://michaelmetternich.com/articles/who-watches-the-tests/</guid>
+    <pubDate>Sun, 06 Dec 2026 23:00:00 GMT</pubDate>
+    <description>More tests only help if they stay fast, and if someone checks whether they catch anything across all teams. How I kept feedback fast, how I would organize QA next time, and where I should have pushed harder.</description>
   </item>
   <item>
     <title>How much security is enough?</title>
@@ -48,6 +41,13 @@
     <guid isPermaLink="true">https://michaelmetternich.com/articles/how-much-security-is-enough/</guid>
     <pubDate>Sat, 05 Dec 2026 23:00:00 GMT</pubDate>
     <description>The security team will always find the investment too small, and from a purely financial point of view it is easy to find it too big. As an engineering director, finding the balance is your job. Here is how I approached it, and what the research says.</description>
+  </item>
+  <item>
+    <title>Keeping up with vulnerabilities</title>
+    <link>https://michaelmetternich.com/articles/keeping-up-with-vulnerabilities/</link>
+    <guid isPermaLink="true">https://michaelmetternich.com/articles/keeping-up-with-vulnerabilities/</guid>
+    <pubDate>Sat, 05 Dec 2026 23:00:00 GMT</pubDate>
+    <description>Scanning your dependencies is the easy part. Deciding what to update, who owns a finding and how fast customers get the fix is where it goes wrong. Here is how I would set it up now, and where I changed my mind.</description>
   </item>
   <item>
     <title>Which customers make you money?</title>

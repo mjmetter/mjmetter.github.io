@@ -150,3 +150,16 @@ img { max-width: 100%; }
 .site-footer { align-items: center; }
 .site-footer a.icon { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: -6px; color: var(--text-2); }
 .site-footer a.icon:hover { color: var(--accent); }
+
+/* featured articles on the home page */
+.featured .door .summary { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.featured .door h3 { font-size: 18px; margin-top: 6px; }
+.featured .period { font-family: var(--mono); font-size: 13px; color: var(--muted); margin: 0; }
+.more { margin: 20px 0 0; font-size: 14px; }
+
+/* writing page, grouped by topic */
+.topic-nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 40px; font-family: var(--mono); font-size: 14px; }
+.topic-nav span { color: var(--muted); }
+.topic + .topic { margin-top: 56px; }
+.topic-title { font-family: var(--mono); font-size: 14px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 12px; }
+.topic { scroll-margin-top: 24px; }
