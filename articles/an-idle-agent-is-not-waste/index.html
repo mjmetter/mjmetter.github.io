@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An idle agent is not waste · Michael Metternich</title>
+<meta name="description" content="In a recent interview I was asked what policy a company should introduce now that AI agents are making developers exhausted. I didn&#39;t have a good answer. This is the answer I should have given: not a new policy, but a different idea of what we reward, and a way to measure it.">
+<meta name="theme-color" content="#0E1116">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://michaelmetternich.com/articles/an-idle-agent-is-not-waste/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="An idle agent is not waste">
+<meta property="og:description" content="In a recent interview I was asked what policy a company should introduce now that AI agents are making developers exhausted. I didn&#39;t have a good answer. This is the answer I should have given: not a new policy, but a different idea of what we reward, and a way to measure it.">
+<meta property="og:url" content="https://michaelmetternich.com/articles/an-idle-agent-is-not-waste/">
+<meta property="og:site_name" content="Michael Metternich">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://michaelmetternich.com/binaries/content/gallery/website/idle-agent-hero.png">
+<meta property="article:published_time" content="2026-12-17T09:00:00.000Z">
+<meta property="article:author" content="Michael Metternich">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Michael Metternich" href="https://michaelmetternich.com/feed.xml">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script>window.goatcounter = { path: (p) => location.host + p };</script>
+<script data-goatcounter="https://michaelmetternich.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="site-header">
+  <a class="home" href="/">Michael Metternich</a>
+  <nav aria-label="Main"><a href="/experience/">experience</a>
+    <a href="/articles/">writing</a>
+    <a href="/#contact">contact</a>
+    <a class="cv" href="/cv/">cv.pdf</a>
+    <a class="lang" href="https://michaelmetternich.nl/" hreflang="nl" lang="nl">nederlands</a></nav>
+</header>
+<main>
+
+<article class="article">
+  <p class="period"><time datetime="2026-12-17">17 December 2026</time></p>
+  <h1>An idle agent is not waste</h1>
+  <p class="introduction">In a recent interview I was asked what policy a company should introduce now that AI agents are making developers exhausted. I didn&#39;t have a good answer. This is the answer I should have given: not a new policy, but a different idea of what we reward, and a way to measure it.</p>
+  <img class="hero-image" src="/binaries/content/gallery/website/idle-agent-hero.png" alt="">
+  <div class="prose"><p>In a recent job interview I got a question I couldn&apos;t answer well. Paraphrased: developers feel that an agent that isn&apos;t running is time wasted. They switch all day between the output of different agents and reviews of other people&apos;s work. The easy work that used to give their minds a rest, the boilerplate and the simple classes, is gone, and what remains is draining. More people are exhausted. What policy should we put in place?</p>
+<p>I said something about focus and about measuring the right things. It wasn&apos;t wrong, but it wasn&apos;t an answer either. Afterwards I kept thinking about it, and about why &quot;a policy&quot; felt like the wrong frame. This is where I ended up.</p>
+<h2>What is actually happening</h2>
+<p>The question describes something real, and it is not limited to one company.</p>
+<p>Researchers Aruna Ranganathan and Xingqi Maggie Ye spent eight months observing a 200-person technology company and wrote that <a href="https://hbr.org/2026/02/ai-doesnt-reduce-work-it-intensifies-it">AI doesn&apos;t reduce work, it intensifies it</a>. People worked faster, took on more kinds of tasks and stretched their work into more hours of the day, often without anyone asking them to. Across more than 500 developers, Multitudes found that engineers using AI tools merged 27% more pull requests and made <a href="https://www.scientificamerican.com/article/why-developers-using-ai-are-working-longer-hours/">almost 20% more commits outside working hours</a>.</p>
+<p>Researchers at BCG gave the result a name: <a href="https://www.bcg.com/news/5march2026-when-using-ai-leads-brain-fry">AI brain fry</a>, the mental fatigue of using and overseeing AI tools beyond what you can handle. In their survey of almost 1,500 workers, the more AI tools people had to oversee, the worse it got: reported productivity rose up to three tools and <a href="https://fortune.com/article/what-is-ai-brain-fry-more-exhausted-less-productive-bcg-study/">dropped from four</a>. Brain fry went together with more errors, decision overload and more people intending to quit.</p>
+<p>And the review load keeps growing. Faros AI found that teams with high AI adoption <a href="https://www.faros.ai/blog/ai-productivity-paradox-report-2025">merged 98% more pull requests while review time rose 91%</a>, without the company as a whole delivering more. I saw the same in the <a href="/articles/rolling-out-ai-coding-tools/">rollout I led</a>: senior engineers ended up reviewing all day and doing little else.</p>
+<p>Steve Yegge, who is as enthusiastic about agents as anyone, wrote that agentic coding is so draining that companies <a href="https://steve-yegge.medium.com/the-ai-vampire-eda6e4f07163">shouldn&apos;t expect more than a few hours of it a day</a>. When the enthusiasts say that, it is worth listening.</p>
+<h2>Why I don&apos;t believe in a policy for this</h2>
+<p>The obvious response is a policy: a maximum number of agents per developer, no commits after a certain hour, mandatory focus time. Some of that may help. But it treats the symptom. The pressure comes from somewhere, and in most organizations it comes from what we reward.</p>
+<p>What we always should have valued is work that is completely done. Not merged, not deployed to a test environment, but done: running in production, used by customers, tested, understood by sales so they can sell it, and by the people who train and support customers so they can explain it.</p>
+<p>In practice we never rewarded that, because the loop was too long. By the time a feature was really done, months later, nobody remembered who had done what. So we rewarded what we could see sooner. We said we rewarded reaching production, but what we really rewarded was reaching development. Most of us have seen where that leads: the bonus for the person who kept jumping on midnight calls for incidents that could have been prevented, the promotion for the amazing feature that never got through testing because other things got priority, the manager who was the loudest in protecting their team and in doing so built a wall between departments.</p>
+<p>AI makes this worse. If what counts is starting things, ten agents working on ten features looks like ten times the output. In reality you get ten features at 80%, all stuck somewhere in the pipeline, and a developer switching between them all day.</p>
+<h2>An idle agent is not waste</h2>
+<p>Here is the shift. AI can&apos;t shorten the whole loop. It doesn&apos;t teach sales how to sell a feature. But it can shorten the part from idea to production, and from production to the first customer using it. That part is now short enough to measure.</p>
+<p>So instead of ten agents on ten features, work on one or two and get them completely done. An agent that sits idle while you finish, test and ship the first feature is not waste. An unfinished feature is.</p>
+<p>This is an old lesson in a new place. Lean manufacturing has taught it for decades: the more work you have in progress, the longer everything takes to finish. Trying to keep every agent busy is the old mistake of trying to keep every person busy, now applied to machines. DORA&apos;s research points the same way: AI <a href="https://dora.dev/dora-report-2025/">increases throughput but also instability</a>, and the teams that benefit are the ones with fast feedback loops. Their <a href="https://dora.dev/report/2024">2024 report</a> found that constantly shifting priorities substantially increase burnout. Starting many things and finishing few is exactly that.</p>
+<h2>Measure the short loop</h2>
+<p>If the part from idea to customer is now short enough to measure, measure it. Four numbers are enough to start, all at team level.</p>
+<p><strong>Time to production.</strong> From the moment work really starts, a ticket moving to in progress or the first commit, until the feature runs in production and is switched on. Most teams can get this from timestamps they already have in their tracker and deployment pipeline. It is close to DORA&apos;s lead time for changes, but measured per feature instead of per commit, because a feature is what a customer gets.</p>
+<p><strong>Time to first customer use.</strong> Production is not the end. Put new features behind a feature flag and log an event when someone uses one. The first event from a real customer account, not an internal or test account, stops the clock. Once feature flags are standard in a team, this costs a few lines per feature. Where that isn&apos;t possible yet, the moment the feature is enabled for the first customer is a reasonable stand-in. For a platform team the logic is the same: the customer is the team that builds on the platform.</p>
+<p><strong>Work in progress.</strong> How many things the team has started that aren&apos;t in production yet. This is the number that makes ten agents on ten features visible, and it is the one I would look at first: bring it down, and the other numbers usually improve with it.</p>
+<p><strong>Started versus used.</strong> Of everything the team started in a quarter, how much is being used by customers. A low number means effort goes into work that never pays off, however busy everyone looks.</p>
+<p>None of these are AI metrics, and that is the point. You measure what reaches customers, not how much the agents did.</p>
+<h2>Keep the reward weak</h2>
+<p>How you use these numbers matters as much as which ones you pick. The tempting next step is a strong reward for finished work. I would not do that. In <a href="/articles/kpis-that-dont-fight-each-other/">KPIs that don&apos;t fight each other</a> I wrote about the work of Holmstr&#xf6;m and Milgrom: a strong reward on what is easy to measure pulls effort away from everything else. Reward &quot;done&quot; too strongly and you get tiny tasks declared done, hard problems avoided because they won&apos;t finish this sprint, and the pressure moved onto whoever tests and reviews.</p>
+<p>So keep the numbers at team level, and discuss them in an open review instead of tying them to bonuses. Pair each with its counterweight: next to features used by customers, the rework and the issues customers find. And don&apos;t measure agent usage at all. The moment you do, idle agents become a problem again.</p>
+<h2>What I would answer now</h2>
+<p>If I got the same question tomorrow, this is what I would say.</p>
+<p>Don&apos;t start with a policy. Start with what you reward. Reward finished work, not started work, and use AI to shorten the path to finished. One or two features completely done beat ten at 80%, and an idle agent is not waste. Measure how long work takes to reach production and customers and how much is still in progress, at team level, and talk about those numbers rather than pay for them.</p>
+<p>That removes the pressure the organization creates. It doesn&apos;t remove the pressure people put on themselves: the extra prompt at eleven at night that nobody asked for. That needs something else, and it is the subject of <a href="/articles/nobody-asked-them-to-work-more/">my next article</a>.</p></div>
+  <p class="feedback">Questions or feedback? Email me at <a href="mailto:michael@michaelmetternich.nl">michael@michaelmetternich.nl</a> or find me on <a href="https://www.linkedin.com/in/michaelmetternich">LinkedIn</a>.</p>
+  <p class="muted mono" style="margin-top:48px"><a href="/articles/">← all writing</a></p>
+</article>
+</main>
+<footer class="site-footer" id="contact">
+  <a class="email" href="mailto:michael@michaelmetternich.nl">michael@michaelmetternich.nl</a>
+  <a class="icon" href="https://www.linkedin.com/in/michaelmetternich" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+  <a class="icon" href="https://github.com/mjmetter" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  <a href="/cv/">cv.pdf</a>
+  <span class="credit">built with Bloomreach Experience Manager (community edition)</span>
+</footer>
+</div>
+</body>
+</html>

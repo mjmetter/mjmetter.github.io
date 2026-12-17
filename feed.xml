@@ -6,7 +6,21 @@
   <atom:link href="https://michaelmetternich.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Engineering leader for platforms, infrastructure and what they cost to run</description>
   <language>en</language>
-  <lastBuildDate>Sun, 13 Dec 2026 23:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 09:05:00 GMT</lastBuildDate>
+  <item>
+    <title>Nobody asked them to work more</title>
+    <link>https://michaelmetternich.com/articles/nobody-asked-them-to-work-more/</link>
+    <guid isPermaLink="true">https://michaelmetternich.com/articles/nobody-asked-them-to-work-more/</guid>
+    <pubDate>Thu, 17 Dec 2026 09:05:00 GMT</pubDate>
+    <description>Fixing what we reward removes the pressure an organization creates around AI agents. It doesn&#39;t remove the pressure developers put on themselves. That takes a few norms most organizations will find counter-intuitive, leaders who live them, and managers who notice.</description>
+  </item>
+  <item>
+    <title>An idle agent is not waste</title>
+    <link>https://michaelmetternich.com/articles/an-idle-agent-is-not-waste/</link>
+    <guid isPermaLink="true">https://michaelmetternich.com/articles/an-idle-agent-is-not-waste/</guid>
+    <pubDate>Thu, 17 Dec 2026 09:00:00 GMT</pubDate>
+    <description>In a recent interview I was asked what policy a company should introduce now that AI agents are making developers exhausted. I didn&#39;t have a good answer. This is the answer I should have given: not a new policy, but a different idea of what we reward, and a way to measure it.</description>
+  </item>
   <item>
     <title>Publishing to Maven Central is a chain of proofs</title>
     <link>https://michaelmetternich.com/articles/publishing-to-maven-central/</link>
