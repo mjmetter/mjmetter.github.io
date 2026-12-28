@@ -85,7 +85,7 @@
     <description>A post about AI chains in which nobody checks the work struck a nerve with me, and with many engineers I talk to. I don&#39;t think the tools are the problem. Verifying, like cleaning up and running a platform well, is work that competes with building new things and usually loses. Here is how I would fix that, at four levels.</description>
   </item>
   <item>
-    <title>Building a tool with my own workflow, and dropping the part that didn&#39;t fit</title>
+    <title>Building a tool with my own workflow</title>
     <link>https://michaelmetternich.com/articles/building-a-tool-with-my-own-workflow/</link>
     <guid isPermaLink="true">https://michaelmetternich.com/articles/building-a-tool-with-my-own-workflow/</guid>
     <pubDate>Wed, 02 Dec 2026 17:00:00 GMT</pubDate>
@@ -99,7 +99,7 @@
     <description>When we set up training for AI coding tools, we wrote down best practices. Then I turned them into a Claude Code skill that runs the whole path from problem to pull request, with a human approving the parts that matter. Here is how it works, where it fell short, and why I use it less myself now.</description>
   </item>
   <item>
-    <title>Rolling out AI coding tools to 255 engineers: what I learned along the way</title>
+    <title>Rolling out AI coding tools to 255 engineers</title>
     <link>https://michaelmetternich.com/articles/rolling-out-ai-coding-tools/</link>
     <guid isPermaLink="true">https://michaelmetternich.com/articles/rolling-out-ai-coding-tools/</guid>
     <pubDate>Tue, 01 Dec 2026 17:00:00 GMT</pubDate>

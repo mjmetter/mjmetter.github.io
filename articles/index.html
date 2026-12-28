@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Writing · Michael Metternich</title>
-
+<meta name="description" content="Stories on building platforms, measuring engineering and putting AI to work.">
 <meta name="theme-color" content="#0E1116">
 <meta name="google-site-verification" content="_Fs34z78ejlHdgs7BjfQSkNGm-LuV7Jecxxv0ubSeiM">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -16,6 +16,7 @@
 <link rel="alternate" hreflang="x-default" href="https://michaelmetternich.com/articles/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Writing · Michael Metternich">
+<meta property="og:description" content="Stories on building platforms, measuring engineering and putting AI to work.">
 <meta property="og:url" content="https://michaelmetternich.com/articles/">
 <meta property="og:site_name" content="Michael Metternich">
 <meta property="og:locale" content="en_US">
@@ -23,6 +24,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
+
 <link rel="alternate" type="application/rss+xml" title="Michael Metternich" href="https://michaelmetternich.com/feed.xml">
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
@@ -59,7 +61,7 @@
 <li><time datetime="2026-12-17">2026-12-17</time><a class="title" href="/articles/an-idle-agent-is-not-waste/">An idle agent is not waste</a><p>In a recent interview I was asked what policy a company should introduce now that AI agents are making developers exhausted. I didn&#39;t have a good answer. This is the answer I should have given: not a new policy, but a different idea of what we reward, and a way to measure it.</p></li>
 <li><time datetime="2026-12-03">2026-12-03</time><a class="title" href="/articles/when-nobody-verifies-anything/">When nobody verifies anything</a><p>A post about AI chains in which nobody checks the work struck a nerve with me, and with many engineers I talk to. I don&#39;t think the tools are the problem. Verifying, like cleaning up and running a platform well, is work that competes with building new things and usually loses. Here is how I would fix that, at four levels.</p></li>
 <li><time datetime="2026-12-02">2026-12-02</time><a class="title" href="/articles/a-workflow-that-runs-best-practices/">Best practices nobody reads, or a workflow that runs them</a><p>When we set up training for AI coding tools, we wrote down best practices. Then I turned them into a Claude Code skill that runs the whole path from problem to pull request, with a human approving the parts that matter. Here is how it works, where it fell short, and why I use it less myself now.</p></li>
-<li><time datetime="2026-12-01">2026-12-01</time><a class="title" href="/articles/rolling-out-ai-coding-tools/">Rolling out AI coding tools to 255 engineers: what I learned along the way</a><p>I led the rollout of AI coding tools across an engineering organization of about 255 people, from a pilot to more than 160 active users. It didn&#39;t take off when the tools arrived. It took off when a few engineers changed how they worked and others could see it. Here is how it went, phase by phase, and what I learned: less a plan to follow than a loop to keep running.</p></li>
+<li><time datetime="2026-12-01">2026-12-01</time><a class="title" href="/articles/rolling-out-ai-coding-tools/">Rolling out AI coding tools to 255 engineers</a><p>I led the rollout of AI coding tools across an engineering organization of about 255 people, from a pilot to more than 160 active users. It didn&#39;t take off when the tools arrived. It took off when a few engineers changed how they worked and others could see it. Here is how it went, phase by phase, and what I learned: less a plan to follow than a loop to keep running.</p></li>
 <li><time datetime="2026-11-30">2026-11-30</time><a class="title" href="/articles/measuring-an-ai-rollout/">Measuring an AI rollout without counting lines of code</a><p>During an AI rollout, the first question is whether it is working. The easy answers (more commits, more lines, more merge requests) are exactly the ones AI inflates for free. This is the index I built to answer it with outcomes instead, and what building it taught me about which numbers deserve a target and which only deserve a look.</p></li></ul>
   </section>
   <section class="topic" id="testing">
@@ -71,7 +73,7 @@
     <h2 class="topic-title">Open source &amp; this site</h2>
     <ul class="posts"><li><time datetime="2026-12-14">2026-12-14</time><a class="title" href="/articles/publishing-to-maven-central/">Publishing to Maven Central is a chain of proofs</a><p>Until now, anyone who wanted my Markdown import for the CMS had to clone the repository and build it first. Now it&#39;s three lines in a pom file. Getting there was my first release to Maven Central, and it turned out not to be an upload at all: it&#39;s a series of proofs, each one checkable by someone who has never met me. Here is what each proof is for, and the one thing none of them can prove.</p></li>
 <li><time datetime="2026-12-10">2026-12-10</time><a class="title" href="/articles/from-public-repo-to-open-source-project/">From public repo to open source project</a><p>EPI was on GitHub, but only in the sense that anyone could read it. Nobody could safely report a security problem, contributors would have signed away more rights than they got back, and nothing stopped me from pushing a broken main. Here is what I changed in one morning to make it a project other people can work on, the gaps that writing this article exposed, and the checklist I&#39;ll use for the next one.</p></li>
-<li><time datetime="2026-12-02">2026-12-02</time><a class="title" href="/articles/building-a-tool-with-my-own-workflow/">Building a tool with my own workflow, and dropping the part that didn&#39;t fit</a><p>Every article on this site went through a Markdown draft, a hand-made YAML conversion and a CMS restart. So I built an API that takes the Markdown directly, using the workflow skill I wrote about in the previous article. Here is how that went, including the step I skipped.</p></li>
+<li><time datetime="2026-12-02">2026-12-02</time><a class="title" href="/articles/building-a-tool-with-my-own-workflow/">Building a tool with my own workflow</a><p>Every article on this site went through a Markdown draft, a hand-made YAML conversion and a CMS restart. So I built an API that takes the Markdown directly, using the workflow skill I wrote about in the previous article. Here is how that went, including the step I skipped.</p></li>
 <li><time datetime="2026-12-01">2026-12-01</time><a class="title" href="/articles/visual-editing-without-a-server/">Visual editing for a site that has no server</a><p>This site is plain HTML on GitHub Pages, built from a CMS that only runs on my laptop. I still wanted to use visual editing, a feature I helped build: click on something on the page and edit it right there. Here is how that works, the one piece the open-source edition was missing, and how an AI pair helped find it.</p></li>
 <li><time datetime="2026-12-01">2026-12-01</time><a class="title" href="/articles/static-site-from-an-enterprise-cms/">A static site from an enterprise CMS, built with an AI pair</a><p>This site runs on Bloomreach Experience Manager, a Java CMS built for large organizations, and costs nothing to host. Here is how that works, and what it was like to build it with Claude Code doing most of the typing while I made the decisions.</p></li></ul>
   </section>
